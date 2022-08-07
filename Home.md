@@ -2,6 +2,10 @@ Welcome to the weewx-wdc wiki!
 
 Feel free to open a new issue if any topic is not yet covered.
 
+## Links
+
+[WDC Skin Google Group post](https://groups.google.com/g/weewx-user/c/sDK4kzO4vBw)
+
 ## FAQ
 
 **Q: The graphs are showing very odd lines**
