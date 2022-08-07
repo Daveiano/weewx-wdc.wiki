@@ -21,3 +21,7 @@
 ## Forecast & Radar
 
 ![Screenshot](https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-radar-forecast.png)
+
+## Windrose
+
+![Screenshot](https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-windrose.png)
