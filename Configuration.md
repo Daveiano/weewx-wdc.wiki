@@ -1,5 +1,3 @@
-## Configuration
-
 The default skin.conf looks like this:
 
 ```
@@ -201,13 +199,13 @@ SKIN_VERSION = 2.0.1
     generator_list = weewx.cheetahgenerator.CheetahGenerator, weewx.reportengine.CopyGenerator
 ```
 
-### Extras
+## Extras
 
 `github_link` Set to `False` to disable.
 
 `radar_img` and `radar_url` Same as in the default Seasons Skin
 
-### DisplayOptions
+## DisplayOptions
 
 `layout` Switch between `classic` or `alternative`. See [Screenshots](#full-page) for comparison. [weewx-hbt.de](https://weewx-hbt.de) uses the alternative layout. The classic layout can be seen here: https://weewx-hbt.de/classic
 
@@ -269,7 +267,7 @@ For a combined diagram of Temperature and Dew point:
 
 When changing the colours, you can also use rgb() values or just "red".
 
-#### `[[diagrams]]`
+### `[[diagrams]]`
 
 Besides the `combined_observations`, you can configure the look of the diagrams in the skin in the `diagrams` section.
 
@@ -334,6 +332,6 @@ lg > 1056px <br/>
 xlg > 1312px <br/>
 max > 1920px <br/>
 
-### Units
+## Units
 
 Under the `[[TimeFormats]]` key, you can specify the time formats used to format the headings of the pages. Like the heading "27.06.2022 07:55:00" (current = %x %X) on the index page. For more info see the [weewx documentation](https://weewx.com/docs/customizing.htm#Units_TimeFormats). The TimeFormat `stats` is used for the Min/Max date display in the stat tile and table.
