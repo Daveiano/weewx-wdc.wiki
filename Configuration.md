@@ -14,16 +14,16 @@
 Simply comment this out or leave it empty to hide the tables on all pages:
 `#table_tile_observations = outTemp, outHumidity, barometer, ...`
 
-`stat_tile_observations` Define which observations should be shown in the [stat tiles](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#stat-tiles) (at the top of each page of the alternative layout, the classic layout uses a table instead of tiles). If you enable `windDir` or `windGustDir`, these will not be added as separate tiles (or rows in the classic layout), but be shown along with the corresponding `windSpeed` and `windGust`.
+`stat_tile_observations` Define which observations should be shown in the [stat tiles](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#stat-tiles) (at the top of each page of the alternative layout, the classic layout uses a [table](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#conditions-table-classic-layout) instead of tiles). If you enable `windDir` or `windGustDir`, these will not be added as separate tiles (or rows in the classic layout), but be shown along with the corresponding `windSpeed` and `windGust`.
 
 `diagram_tile_observations` Define which observations to show as [diagrams](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#diagram-tiles). This can include definitions for combined diagrams. There are two different charts available for the wind direction: `windDir` will render a scatter diagram, `windRose` will render a [windrose chart](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#windrose).
 For guidance on how to configure combined diagrams, see [Combined diagrams](https://github.com/Daveiano/weewx-wdc/wiki/Configuration/#combined-diagrams)
 
-`stat_tile_winddir_ordinal` Show ordinals (S, E, SE, etc.) on the wind direction stat tile.
+`stat_tile_winddir_ordinal` Show ordinals (S, E, SE, etc.) instead of degrees on the wind direction stat tile (alternative layout) and the [conditions table](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#conditions-table-classic-layout) (classic layout).
 
 `diagram_tile_winddir_ordinal` Show ordinals legend in wind direction diagram.
 
-`windRose_colors` The skin uses six different scales for the windrose, each with its own colour, by default:
+`windRose_colors` The skin uses six different scales for the [windrose](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#windrose), each with its own colour, by default:
 
 - ![#f3cec9](https://via.placeholder.com/15/f3cec9/f3cec9.png) `#f3cec9` for <= Beaufort 1
 - ![#e7a4b6](https://via.placeholder.com/15/e7a4b6/e7a4b6.png) `#e7a4b6` for Beaufort 2
@@ -37,8 +37,6 @@ When changing the colours, you can also use rgb() values or just "red".
 ### `[[diagrams]]`
 
 #### General
-
-Besides the `combined_observations`, you can configure the look of the diagrams in the skin in the `diagrams` section.
 
 For general behaviour changes, use the options under `[[line]]` and `[[bar]]`:
 
@@ -92,7 +90,7 @@ You can configure every diagram under the given observation key like:
         isInteractive = False
 ```
 
-`[[[heights]]]` Configure the height of the diagram tiles seperate for each layout, classic and alternative per screen size.
+`[[[heights]]]` Configure the height of the diagram tiles separate for each layout, classic and alternative per screen size.
 
 Breakpoints are:
 
