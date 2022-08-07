@@ -8,48 +8,16 @@
 
 `layout` Switch between `classic` or `alternative`. See [Screenshots](https://github.com/Daveiano/weewx-wdc#screenshots) for comparison. [weewx-hbt.de](https://weewx-hbt.de) uses the alternative layout. The classic layout can be seen here: https://weewx-hbt.de/classic
 
-`climatological_days` E.g. Rain days (days with precipitation) or Summer days (Temp > 25°C). Leave empty to disable. When activated a rain days calendar chart and an average temperature calendar chart are shown alongside.
+`climatological_days` E.g. Rain days (days with precipitation) or Summer days (Temp > 25°C). Leave empty to disable. When activated a rain days calendar chart and an average temperature calendar chart are shown alongside. Screenshots for [Climatological days](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#climatological-days) and [Average temperature calendar chart](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#avg-temperature-calendar).
 
-`table_tile_observations` Defines which observations should be shown in the data table component at the end of the page.
+`table_tile_observations` Defines which observations should be shown in the [data table component](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#table-tile) at the end of the page.
 Simply comment this out or leave it empty to hide the tables on all pages:
 `#table_tile_observations = outTemp, outHumidity, barometer, ...`
 
-`stat_tile_observations` Define which observations should be shown in the stat tiles (at the top of each page of the alternative layout, the classic layout uses a table instead of tiles). If you enable `windDir` or `windGustDir`, these will not be added as separate tiles (or rows in the classic layout), but be shown along with the corresponding `windSpeed` and `windGust`.
+`stat_tile_observations` Define which observations should be shown in the [stat tiles](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#stat-tiles) (at the top of each page of the alternative layout, the classic layout uses a table instead of tiles). If you enable `windDir` or `windGustDir`, these will not be added as separate tiles (or rows in the classic layout), but be shown along with the corresponding `windSpeed` and `windGust`.
 
-`diagram_tile_observations` Define which observations to show as diagrams. This can include definitions for combined diagrams. There are two different charts available for the wind direction: `windDir` will render a scatter diagram, `windRose` will render a windrose chart.
-
-Combined diagrams (like Temperature and Dew point or Windchill and Heat index) need to be defined in the `[[diagrams]][[combined_observations]]` section like this:
-
-For a combined diagram of Temperature and Dew point:
-
-```
-[[[tempdew]]]                           # 1
-    label = 'Temperature / Dewpoint'    # 2
-    pointSize = 3                       # 3
-    curve = "linear"                    # 3
-    [[[[obs]]]]                         # 4
-        [[[[[outTemp]]]]]
-            observation = "outTemp"     # 5
-            aggregate_type = "avg"
-        [[[[[dewpoint]]]]]
-            observation = "dewpoint"    # 5
-            aggregate_type = "avg"      # 6
-            color = '#610000'           # 7
-```
-
-`# 1` Name of the combined diagram, needs to be the same as used in `diagram_tile_observations`.
-
-`# 2` Label of the diagram.
-
-`# 3` Any additional diagram config available (see [[[`diagrams`]]](#diagrams)).
-
-`# 4` Under the key `obs` specify the observations to combine (The keys here are random and only used internally).
-
-`# 5` Set the observation to show.
-
-`# 6` Optionally, define the aggregate type (min, max, avg, sum)
-
-`# 7` Optionally, define a colour.
+`diagram_tile_observations` Define which observations to show as [diagrams](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#diagram-tiles). This can include definitions for combined diagrams. There are two different charts available for the wind direction: `windDir` will render a scatter diagram, `windRose` will render a [windrose chart](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#windrose).
+For guidance on how to configure combined diagrams, see [Combined diagrams](https://github.com/Daveiano/weewx-wdc/wiki/Configuration/#combined-diagrams)
 
 `stat_tile_winddir_ordinal` Show ordinals (S, E, SE, etc.) on the wind direction stat tile.
 
@@ -67,6 +35,8 @@ For a combined diagram of Temperature and Dew point:
 When changing the colours, you can also use rgb() values or just "red".
 
 ### `[[diagrams]]`
+
+#### General
 
 Besides the `combined_observations`, you can configure the look of the diagrams in the skin in the `diagrams` section.
 
@@ -130,6 +100,41 @@ md: > 672px <br/>
 lg > 1056px <br/>
 xlg > 1312px <br/>
 max > 1920px <br/>
+
+#### Combined diagrams
+
+Combined diagrams (like Temperature and Dew point or Windchill and Heat index) need to be defined in the `[[diagrams]][[combined_observations]]` section like this:
+
+For a combined diagram of Temperature and Dew point:
+
+```
+[[[tempdew]]]                           # 1
+    label = 'Temperature / Dewpoint'    # 2
+    pointSize = 3                       # 3
+    curve = "linear"                    # 3
+    [[[[obs]]]]                         # 4
+        [[[[[outTemp]]]]]
+            observation = "outTemp"     # 5
+            aggregate_type = "avg"
+        [[[[[dewpoint]]]]]
+            observation = "dewpoint"    # 5
+            aggregate_type = "avg"      # 6
+            color = '#610000'           # 7
+```
+
+`# 1` Name of the combined diagram, needs to be the same as used in `diagram_tile_observations`.
+
+`# 2` Label of the diagram.
+
+`# 3` Any additional diagram config available (see [[[`diagrams`]]](#diagrams)).
+
+`# 4` Under the key `obs` specify the observations to combine (The keys here are random and only used internally).
+
+`# 5` Set the observation to show.
+
+`# 6` Optionally, define the aggregate type (min, max, avg, sum)
+
+`# 7` Optionally, define a colour.
 
 ## Units
 
