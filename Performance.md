@@ -10,3 +10,5 @@ trouble because of this you can comment out the `stale_age` options in skin.conf
 This will generate the year.html page only once an hour. `stale_age` is in seconds, see https://weewx.com/docs/customizing.htm#CheetahGenerator. You can experiment with the `stale_age` options to find a good balance between being 'up-to-date' and reasonableness.
 
 `statistics.html` stale age is 43200 (twice a day) by default because it's the most performance-expensive template to generate.
+
+More info about this is here https://github.com/Daveiano/weewx-wdc/issues/14
