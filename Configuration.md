@@ -244,7 +244,7 @@ For a combined diagram of Temperature and Dew point:
 
 `# 2` Label of the diagram.
 
-`# 3` Any additional diagram config available (see [[[diagrams]]](#diagrams)).
+`# 3` Any additional diagram config available (see [[[`diagrams`]]](#diagrams)).
 
 `# 4` Under the key `obs` specify the observations to combine (The keys here are random and only used internally).
 
@@ -269,7 +269,7 @@ For a combined diagram of Temperature and Dew point:
 
 When changing the colours, you can also use rgb() values or just "red".
 
-#### [[diagrams]]
+#### `[[diagrams]]`
 
 Besides the `combined_observations`, you can configure the look of the diagrams in the skin in the `diagrams` section.
 
