@@ -11,4 +11,4 @@ This will generate the year.html page only once an hour. `stale_age` is in secon
 
 `statistics.html` stale age is 43200 (twice a day) by default because it's the most performance-expensive template to generate.
 
-More info about this is here https://github.com/Daveiano/weewx-wdc/issues/14
+More info about this is available here https://github.com/Daveiano/weewx-wdc/issues/14
