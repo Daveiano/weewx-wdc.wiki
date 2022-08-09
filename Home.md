@@ -1,6 +1,10 @@
 Welcome to the weewx-wdc wiki!
 
-Feel free to open a new issue if any topic is not yet covered.
+Feel free to open a new [issue](https://github.com/Daveiano/weewx-wdc/issues) or start a new [discussion](https://github.com/Daveiano/weewx-wdc/discussions) if any topic is not yet covered.
+
+## Installation and Update
+
+Please have a look at the readme for [Installation](https://github.com/Daveiano/weewx-wdc#installation) and [Update](https://github.com/Daveiano/weewx-wdc#updating-the-skin) instructions.
 
 ## Links
 
