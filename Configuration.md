@@ -67,6 +67,15 @@ For general behaviour changes, use the options under `[[line]]` and `[[bar]]`:
 
 `curve` Curve interpolation. One of basis, cardinal, catmullRom, linear, monotoneX, monotoneY, natural, step, stepAfter, stepBefore (line diagram)
 
+`yScaleMin`, `yScaleMax` and `yScaleOffset` Configure the y axis:
+- `yScaleMin = 0` Set a 'static' minimum value of 0 for the y axis
+- `yScaleMax = 100` Set a 'static' maximum value of 100 for the y axis
+- `yScaleOffset = 3` Set a dynamic offset of 3. This means the minimum value will be the lowest value of
+the data minus the `yScaleOffset`. The maximum value will the the highest value plus the `yScaleOffset`.
+
+**Note:** When setting `yScaleMin` or `yScaleMax`, the `yScaleOffset` will be ignored. The skin sets reasonable defaults for this, e.g. the `yScaleMin` is per default set to `0` for UV or wind spedd, since there are no values
+below `0`. However, you can change everything in the skin.conf.
+
 You can configure every diagram under the given observation key like:
 
 ```
@@ -74,9 +83,12 @@ You can configure every diagram under the given observation key like:
     ...
     [[[windDir]]]
         curve = "basis"
+        yScaleMin = 0
+        yScaleMax = 360
     [[[radiation]]]
         curve = "basis"
         color = "black"
+        yScaleOffset = 150
     [[[UV]]]
         curve = "step"
         lineWidth = 1
