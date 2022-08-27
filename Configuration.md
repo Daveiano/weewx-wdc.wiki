@@ -73,7 +73,7 @@ For general behaviour changes, use the options under `[[line]]` and `[[bar]]`:
 - `yScaleOffset = 3` Set a dynamic offset of 3. This means the minimum value will be the lowest value of
 the data minus the `yScaleOffset`. The maximum value will the the highest value plus the `yScaleOffset`.
 
-**Note:** When setting `yScaleMin` or `yScaleMax`, the `yScaleOffset` will be ignored. The skin sets reasonable defaults for this, e.g. the `yScaleMin` is per default set to `0` for UV or wind spedd, since there are no values
+**Note:** When setting `yScaleMin` or `yScaleMax`, the `yScaleOffset` will be ignored. The skin sets reasonable defaults for this, e.g. the `yScaleMin` is per default set to `0` for UV or wind speed, since there are no values
 below `0`. However, you can change everything in the skin.conf.
 
 You can configure every diagram under the given observation key like:
