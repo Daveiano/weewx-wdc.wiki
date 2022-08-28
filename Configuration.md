@@ -71,10 +71,23 @@ For general behaviour changes, use the options under `[[line]]` and `[[bar]]`:
 - `yScaleMin = 0` Set a 'static' minimum value of 0 for the y axis
 - `yScaleMax = 100` Set a 'static' maximum value of 100 for the y axis
 - `yScaleOffset = 3` Set a dynamic offset of 3. This means the minimum value will be the lowest value of
-the data minus the `yScaleOffset`. The maximum value will the the highest value plus the `yScaleOffset`.
+the data minus the `yScaleOffset`. The maximum value will be the highest value plus the `yScaleOffset`.
 
 **Note:** When setting `yScaleMin` or `yScaleMax`, the `yScaleOffset` will be ignored. The skin sets reasonable defaults for this, e.g. the `yScaleMin` is per default set to `0` for UV or wind speed, since there are no values
-below `0`. However, you can change everything in the skin.conf.
+below `0`: 
+
+```
+...
+[[[windSpeed]]]
+    yScaleMin = 0
+[[[UV]]]
+    curve = "step"
+    yScaleMin = 0
+    yScaleOffset = 1
+...
+```
+
+However, you can change everything in the skin.conf. **And you probably need to** because some values only work with metric units, for example if you are showing pressure (barometer, pressure or altimeter) in inHg units, the default `yScaleOffset = 1` may be to big, and a smaller offset like `0.1` is more accurate for the inHg unit (this was implemented by default in [#37](https://github.com/Daveiano/weewx-wdc/issues/37), but since version 2.2.1 the user has full control over these properties and needs to update them accordingly).
 
 You can configure every diagram under the given observation key like:
 
