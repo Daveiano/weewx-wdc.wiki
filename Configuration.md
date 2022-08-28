@@ -151,3 +151,28 @@ For a combined diagram of Temperature and Dew point:
 ## Units
 
 Under the `[[TimeFormats]]` key, you can specify the time formats used to format the headings of the pages. Like the heading "27.06.2022 07:55:00" (current = %x %X) on the index page. For more info see the [weewx documentation](https://weewx.com/docs/customizing.htm#Units_TimeFormats). The TimeFormat `stats` is used for the Min/Max date display in the stat tile and table.
+
+## Persisting changes to the skin.conf between updates
+
+If you made changes to the skin.conf you will lose these changes on every update of the skin. To prevent this, you can move your customisations to the main weewx.conf file (see https://www.weewx.com/docs/usersguide.htm#Where_to_find_things under "Configuration directory") under the `[[WdcReport]]` section. 
+
+Your weewx.conf file could look like something like this:
+
+```
+...
+[[WdcReport]]
+    skin = weewx-wdc
+    enable = True
+    lang = en
+    [[[Extras]]]
+        radar_img = https://my-personalized-radar-image
+        radar_url = https://my-personalized-radar-url
+    [[[DisplayOptions]]]
+        layout = 'classic'
+        [[[[diagrams]]]]
+            [[[[[pressure]]]]]
+                yScaleOffset = 1
+...
+```
+
+This way, you won't lose customizations between updates, because of configurations in the weewx.conf file will override configurations from the skin.conf. You can read more about this in the weewx user guide https://www.weewx.com/docs/customizing.htm#Processing_order
