@@ -74,7 +74,7 @@ For general behaviour changes, use the options under `[[line]]` and `[[bar]]`:
 the data minus the `yScaleOffset`. The maximum value will be the highest value plus the `yScaleOffset`.
 
 **Note:** When setting `yScaleMin` or `yScaleMax`, the `yScaleOffset` will be ignored. The skin sets reasonable defaults for this, e.g. the `yScaleMin` is per default set to `0` for UV or wind speed, since there are no values
-below `0`: 
+below `0`:
 
 ```
 ...
@@ -161,13 +161,33 @@ For a combined diagram of Temperature and Dew point:
 
 `# 7` Optionally, define a colour.
 
+## Yesterday page
+
+The skin contains an optional Yesterdays page, which can be enabled by un-commenting the `[[[yesterday]]]` section in the skin.conf under `[CheetahGenerator][[ToDate]]`:
+
+```
+...
+[CheetahGenerator]
+...
+    [[ToDate]]
+        [[[day]]]
+            template = index.html.tmpl
+
+        [[[yesterday]]]
+            template = yesterday.html.tmpl
+
+        [[[week]]]
+            template = week.html.tmpl
+...
+```
+
 ## Units
 
 Under the `[[TimeFormats]]` key, you can specify the time formats used to format the headings of the pages. Like the heading "27.06.2022 07:55:00" (current = %x %X) on the index page. For more info see the [weewx documentation](https://weewx.com/docs/customizing.htm#Units_TimeFormats). The TimeFormat `stats` is used for the Min/Max date display in the stat tile and table.
 
 ## Persisting changes to the skin.conf between updates
 
-If you made changes to the skin.conf you will lose these changes on every update of the skin. To prevent this, you can move your customisations to the main weewx.conf file (see https://www.weewx.com/docs/usersguide.htm#Where_to_find_things under "Configuration directory") under the `[[WdcReport]]` section. 
+If you made changes to the skin.conf you will lose these changes on every update of the skin. To prevent this, you can move your customisations to the main weewx.conf file (see https://www.weewx.com/docs/usersguide.htm#Where_to_find_things under "Configuration directory") under the `[[WdcReport]]` section.
 
 Your weewx.conf file could look like something like this:
 
