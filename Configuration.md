@@ -23,6 +23,9 @@ For guidance on how to configure combined diagrams, see [Combined diagrams](http
 
 `diagram_tile_winddir_ordinal` Show ordinals legend in wind direction diagram.
 
+`show_min_max_time_day` ,`show_min_max_time_yesterday`, `show_min_max_time_week` and `show_min_max_time_month`
+By default, the date/time when the min and max values where reached are only shown on the year and statistics pages. Set any of these to `True` to show the date/time also on the other pages (will be shown in the stat tiles (alternative layout) or in the conditions table (classic layout)).
+
 `windRose_colors` The skin uses six different scales for the [windrose](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#windrose), each with its own colour, by default:
 
 - ![#f3cec9](https://via.placeholder.com/15/f3cec9/f3cec9.png) `#f3cec9` for <= Beaufort 1
