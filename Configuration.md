@@ -35,7 +35,10 @@ By default, the date/time when the min and max values where reached are only sho
 - ![#6f4d96](https://via.placeholder.com/15/6f4d96/6f4d96.png) `#6f4d96` for Beaufort 5
 - ![#3d3b72](https://via.placeholder.com/15/3d3b72/3d3b72.png) `#3d3b72` for >= Beaufort 6
 
-When changing the colours, you can also use rgb() values or just "red".
+When changing the colours, you can also use rgb() values or just something like "red".
+
+`windRose_show_beaufort` When set to False, the scale of the windrose will be in your configured windspeed units (mph, km/h or m/s) instead
+of showing the Beaufort values. E.g. if you are using metric units, "6–11 km/h" will be shown instead of "Beaufort 2".
 
 ### `[[diagrams]]`
 
