@@ -40,6 +40,24 @@ When changing the colours, you can also use rgb() values or just something like 
 `windRose_show_beaufort` When set to False, the scale of the windrose will be in your configured windspeed units (mph, km/h or m/s) instead
 of showing the Beaufort values. E.g. if you are using metric units, "6–11 km/h" will be shown instead of "Beaufort 2".
 
+## `[[tables]]`
+
+Define the `aggragate_interval` for the data tables for every context, eg. day or month.
+
+```
+[[tables]]
+    [[[day]]]
+        aggregate_interval = 3600  # 1 hour
+    [[[week]]]
+        aggregate_interval = 21600  # 6 hours
+    [[[month]]]
+        aggregate_interval = 43200  # 12 hours
+    [[[year]]]
+        aggregate_interval = 86400  # 1 day
+    [[[alltime]]]
+        aggregate_interval = 86400  # 1 day
+```
+
 ### `[[diagrams]]`
 
 #### General
@@ -129,6 +147,28 @@ md: > 672px <br/>
 lg > 1056px <br/>
 xlg > 1312px <br/>
 max > 1920px <br/>
+
+#### Context specific settings
+
+Under the `[[[day]]]`, `[[[week]]]`, `[[[month]]]`, `[[[year]]]` and `[[[alttime]]]` keys, one can set a custom `aggregate_interval`. For the whole context, eg. for all diagrams on the week.html page:
+
+```
+[[[week]]]
+    aggregate_interval = 7200  # 2 hours
+```
+
+You can optionally set custom a custom `aggregate_interval` for any observation, like:
+
+```
+[[[month]]]
+    aggregate_interval = 21600  # 6 hours
+    [[[[ET]]]]
+        aggregate_interval = 172800  # 2 days
+    [[[[rain]]]]
+        aggregate_interval = 172800  # 2 days
+```
+
+**Note:** The `aggregate_interval` can only be set by context, not for an observation in general. (While the `aggregate_type` can only be set for an observation, not by context).
 
 #### Combined diagrams
 
