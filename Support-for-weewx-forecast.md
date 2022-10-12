@@ -1,6 +1,5 @@
 First, install the weewx-forecast extension. I am personally not using the original extension https://github.com/matthewwall/weewx-forecast,
 but a fork of it: https://github.com/chaunceygardiner/weewx-forecast. The original produced an error for me preventing it to work (https://github.com/matthewwall/weewx-forecast/issues/7).
-![dwd-forecast-dwd-icons](https://user-images.githubusercontent.com/3184897/195224350-227b9a02-1875-4f3b-85a1-df1c15b72c67.png)
 
 For help on configuring the extension, see https://github.com/chaunceygardiner/weewx-forecast.
 
