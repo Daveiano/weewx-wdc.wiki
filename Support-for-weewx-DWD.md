@@ -1,6 +1,9 @@
 Der Skin bietet von Haus aus die Möglichkeit, die verschiedenen Daten die von [weewx-DWD](https://github.com/roe-dl/weewx-DWD) bereitgestellt werden, darzstellen.
 
-**TODO** Screenshots.
+<figure>
+<img src="https://raw.githubusercontent.com/Daveiano/weewx-wdc/25-add-support-for-weewx-dwd/test/e2e-tests/dwd/dwd-page.png" alt="DWD-Seite" style="width:50%">
+<figcaption align = "left"><b>DWD-Seite im Skin</b></figcaption>
+</figure>
 
 ## Einrichtung von weewx-DWD
 
@@ -11,6 +14,10 @@ weewx-dwd muss so konfiguriert werden, das die generierten Daten im Verzeichnis 
 #### Vorhersage
 
 Als Icons für die Wettervorhersage können entweder die Icons vom DWD genutzt werden (siehe https://www.dwd.de/DE/wetter/warnungen_aktuell/objekt_einbindung/piktogramm_node.html unter 'Icons - Wetterzustände', download 'wettericons.zip') oder Icons vom IBM Carbon Design System, der Download ist [hier](https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-carbon-icons.zip) verfügbar.
+
+**TODO Screenshot Icons**
+
+**TODO Screenshot Icons**
 
 Die Icons müssen heruntergeladen und im web Verzeichnis unter `dwd/icons/` platziert werden also z.b. unter `/var/www/html/weewx/dwd/icons/`.
 Siehe hierfür auch https://github.com/roe-dl/weewx-DWD#konfiguration-in-weewxconf. Die Einstellung `icons` sollte auf den selben Pfad zeigen: `icons='../dwd/icons'`.
@@ -42,6 +49,8 @@ Standardmäßig werden die Icons vom DWD benutzt, wenn die Carbon Icons genutzt 
 ## Konfiguration
 
 Wenn dwd-mosmix verwendet wird, wird die Wettervorhersage sowohl auf der Startseite, als auch auf der DWD-Seite angezeigt. Auf der DWD-Seite können noch zusätzliche Daten angezeigt werden, wie z.B. Vorhersage in Textform, Wetterwarnungen oder Wetterkarten.
+
+**TODO Screenshot Forecast Front**
 
 Um die DWD-Seite zu aktivieren, muss in der skin.conf der entsprechende Teil entkommentiert werden:
 
@@ -138,3 +147,8 @@ Wenn die Karten verwendet werden, müssen sie in die skin.conf eingetragen werde
 [CopyGenerator]
     copy_always = dwd/bwk_bodendruck_na_ana.png, dwd/SchilderLZ.jpg, dwd/bwk_bodendruck_weu_ana.png
 ```
+
+<figure>
+<img src="https://raw.githubusercontent.com/Daveiano/weewx-wdc/25-add-support-for-weewx-dwd/test/e2e-tests/dwd/forecast-front.png" alt="DWD-Vorhersage auf Startseite" style="width:50%">
+<figcaption align = "left"><b>DWD Vorhersage und Luftdruckkarte auf Startseite</b></figcaption>
+</figure>
