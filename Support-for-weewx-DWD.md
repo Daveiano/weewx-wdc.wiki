@@ -124,13 +124,15 @@ Zeigt Warnungen für Landkreise/Städte.
 
 `show_text_warnings` Zeige Warnungen in Textform für die festgelegten Landkreise und Städte. Diese müssen in der weewx.conf eingetragen werden, siehe https://github.com/roe-dl/weewx-DWD#konfiguration-in-weewxconf.
 
+`show_warnings_on_front` Zeigt die Warnungen für die gewählte Region auf der Startseite (z.B. `show_warnings_on_front=BBL`)
+
 ### dwd-mosmix
 
 Tägliche / Stündliche Vorhersage via DWD-Mosmix.
 
 **Folgende Konfigurationen sind relevant:**
 
-`show_forecast` Zeige Vorhersage - gilt für die Startseite und für die DWD-Seite.
+`show_forecast` Zeige Vorhersage - gilt für die Startseite und für die DWD-Seite. Falls auch weewx-forecast aktiviert ist, wird anstelle die Vorhersage von weewx-DWD benutzt.
 
 `mosmix_id` Mosmix Stations ID, siehe https://www.dwd.de/DE/leistungen/met_verfahren_mosmix/mosmix_stationskatalog.cfg?view=nasPublication&nn=16102. Muss außerdem in der weewx.conf gesetzt werden, siehe https://github.com/roe-dl/weewx-DWD#konfiguration-in-weewxconf.
 
