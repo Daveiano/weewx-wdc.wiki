@@ -74,6 +74,7 @@ Eine Beispielkonfiguration in der skin.conf mit allen möglichen Optionen:
         show_pressure_map = True
         show_warning_map = True
         show_text_warnings = True
+        show_warnings_on_front=BBL
         show_forecast = True
         mosmix_id = O461
         [[[forecast_table_settings]]]
