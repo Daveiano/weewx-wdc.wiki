@@ -23,6 +23,9 @@ For guidance on how to configure combined diagrams, see [Combined diagrams](http
 
 `diagram_tile_winddir_ordinal` Show ordinals legend in wind direction diagram.
 
+`show_min_max_time_day` ,`show_min_max_time_yesterday`, `show_min_max_time_week` and `show_min_max_time_month`
+By default, the date/time when the min and max values where reached are only shown on the year and statistics pages. Set any of these to `True` to show the date/time also on the other pages (will be shown in the stat tiles (alternative layout) or in the conditions table (classic layout)).
+
 `windRose_colors` The skin uses six different scales for the [windrose](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#windrose), each with its own colour, by default:
 
 - ![#f3cec9](https://via.placeholder.com/15/f3cec9/f3cec9.png) `#f3cec9` for <= Beaufort 1
@@ -32,7 +35,28 @@ For guidance on how to configure combined diagrams, see [Combined diagrams](http
 - ![#6f4d96](https://via.placeholder.com/15/6f4d96/6f4d96.png) `#6f4d96` for Beaufort 5
 - ![#3d3b72](https://via.placeholder.com/15/3d3b72/3d3b72.png) `#3d3b72` for >= Beaufort 6
 
-When changing the colours, you can also use rgb() values or just "red".
+When changing the colours, you can also use rgb() values or just something like "red".
+
+`windRose_show_beaufort` When set to False, the scale of the windrose will be in your configured windspeed units (mph, km/h or m/s) instead
+of showing the Beaufort values. E.g. if you are using metric units, "6–11 km/h" will be shown instead of "Beaufort 2".
+
+## `[[tables]]`
+
+Define the `aggragate_interval` for the data tables for every context, eg. day or month.
+
+```
+[[tables]]
+    [[[day]]]
+        aggregate_interval = 3600  # 1 hour
+    [[[week]]]
+        aggregate_interval = 21600  # 6 hours
+    [[[month]]]
+        aggregate_interval = 43200  # 12 hours
+    [[[year]]]
+        aggregate_interval = 86400  # 1 day
+    [[[alltime]]]
+        aggregate_interval = 86400  # 1 day
+```
 
 ### `[[diagrams]]`
 
@@ -74,7 +98,7 @@ For general behaviour changes, use the options under `[[line]]` and `[[bar]]`:
 the data minus the `yScaleOffset`. The maximum value will be the highest value plus the `yScaleOffset`.
 
 **Note:** When setting `yScaleMin` or `yScaleMax`, the `yScaleOffset` will be ignored. The skin sets reasonable defaults for this, e.g. the `yScaleMin` is per default set to `0` for UV or wind speed, since there are no values
-below `0`: 
+below `0`:
 
 ```
 ...
@@ -124,6 +148,28 @@ lg > 1056px <br/>
 xlg > 1312px <br/>
 max > 1920px <br/>
 
+#### Context specific settings
+
+Under the `[[[day]]]`, `[[[week]]]`, `[[[month]]]`, `[[[year]]]` and `[[[alttime]]]` keys, one can set a custom `aggregate_interval`. For the whole context, eg. for all diagrams on the week.html page:
+
+```
+[[[week]]]
+    aggregate_interval = 7200  # 2 hours
+```
+
+You can optionally set custom a custom `aggregate_interval` for any observation, like:
+
+```
+[[[month]]]
+    aggregate_interval = 21600  # 6 hours
+    [[[[ET]]]]
+        aggregate_interval = 172800  # 2 days
+    [[[[rain]]]]
+        aggregate_interval = 172800  # 2 days
+```
+
+**Note:** The `aggregate_interval` can only be set by context, not for an observation in general. (While the `aggregate_type` can only be set for an observation, not by context).
+
 #### Combined diagrams
 
 Combined diagrams (like Temperature and Dew point or Windchill and Heat index) need to be defined in the `[[diagrams]][[combined_observations]]` section like this:
@@ -161,13 +207,33 @@ For a combined diagram of Temperature and Dew point:
 
 `# 7` Optionally, define a colour.
 
+## Yesterday page
+
+The skin contains an optional Yesterdays page, which can be enabled by un-commenting the `[[[yesterday]]]` section in the skin.conf under `[CheetahGenerator][[ToDate]]`:
+
+```
+...
+[CheetahGenerator]
+...
+    [[ToDate]]
+        [[[day]]]
+            template = index.html.tmpl
+
+        [[[yesterday]]]
+            template = yesterday.html.tmpl
+
+        [[[week]]]
+            template = week.html.tmpl
+...
+```
+
 ## Units
 
 Under the `[[TimeFormats]]` key, you can specify the time formats used to format the headings of the pages. Like the heading "27.06.2022 07:55:00" (current = %x %X) on the index page. For more info see the [weewx documentation](https://weewx.com/docs/customizing.htm#Units_TimeFormats). The TimeFormat `stats` is used for the Min/Max date display in the stat tile and table.
 
 ## Persisting changes to the skin.conf between updates
 
-If you made changes to the skin.conf you will lose these changes on every update of the skin. To prevent this, you can move your customisations to the main weewx.conf file (see https://www.weewx.com/docs/usersguide.htm#Where_to_find_things under "Configuration directory") under the `[[WdcReport]]` section. 
+If you made changes to the skin.conf you will lose these changes on every update of the skin. To prevent this, you can move your customisations to the main weewx.conf file (see https://www.weewx.com/docs/usersguide.htm#Where_to_find_things under "Configuration directory") under the `[[WdcReport]]` section.
 
 Your weewx.conf file could look like something like this:
 
