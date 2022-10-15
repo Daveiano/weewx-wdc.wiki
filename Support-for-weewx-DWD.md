@@ -114,7 +114,7 @@ Lädt eine Vorhersage in Textform für ein konfiguriertes Bundesland herunter. D
 
 ```
 [CopyGenerator]
-    copy_always = dwd/SchilderLZ.jpg, dwd/bwk_bodendruck_weu_ana.png
+    copy_always = dwd/SchilderLZ.jpg, dwd/bwk_bodendruck_weu_ana.png, dwd/bwk_bodendruck_na_ana.png
 ```
 
 ### dwd-warnings
