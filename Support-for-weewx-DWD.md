@@ -9,6 +9,8 @@ Der Skin bietet von Haus aus die Möglichkeit, die verschiedenen Daten die von [
 
 weewx-dwd muss so konfiguriert werden, das die generierten Daten im Verzeichnis des skins im Order dwd abgelegt werden. Das ist entweder unter `/etc/weewx/skins/weewx-wdc/dwd` oder unter `/home/weewx/skins/weewx-wdc/dwd`. Siehe https://www.weewx.com/docs/usersguide.htm#Where_to_find_things und https://github.com/roe-dl/weewx-DWD#verzeichnis-anlegen.
 
+Ich benutze weewx im Docker Container, eine Beispiel Einrichtung für weewx-dwd ist hier zu finden: https://github.com/Daveiano/weewx-wdc-interceptor-docker/tree/weewx-dwd
+
 ### Icons
 
 #### Vorhersage
