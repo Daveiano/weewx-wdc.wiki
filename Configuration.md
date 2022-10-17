@@ -40,7 +40,7 @@ When changing the colours, you can also use rgb() values or just something like 
 `windRose_show_beaufort` When set to False, the scale of the windrose will be in your configured windspeed units (mph, km/h or m/s) instead
 of showing the Beaufort values. E.g. if you are using metric units, "6–11 km/h" will be shown instead of "Beaufort 2".
 
-## `[[tables]]`
+### `[[tables]]`
 
 Define the `aggragate_interval` for the data tables for every context, eg. day or month.
 
