@@ -15,9 +15,19 @@ weewx-dwd muss so konfiguriert werden, das die generierten Daten im Verzeichnis 
 
 Als Icons für die Wettervorhersage können entweder die Icons vom DWD genutzt werden (siehe https://www.dwd.de/DE/wetter/warnungen_aktuell/objekt_einbindung/piktogramm_node.html unter 'Icons - Wetterzustände', download 'wettericons.zip') oder Icons vom IBM Carbon Design System, der Download ist [hier](https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-carbon-icons.zip) verfügbar.
 
-**TODO Screenshot Icons**
+<figure style="width:100%; display: block;">
+<img src="https://user-images.githubusercontent.com/3184897/196010645-655dca2c-dee4-492b-8f67-46bc9231e765.png" alt="DWD-Icons" style="width:50%">
+<figcaption align="left"><br/><b>DWD Icons</b></figcaption>
+</figure>
 
-**TODO Screenshot Icons**
+<br/>
+
+<figure style="width:100%; display: block;">
+<img src="https://user-images.githubusercontent.com/3184897/196010669-418858ed-d079-4dac-98a1-87c0ffc362a2.png" alt="Carbon-Icons" style="width:50%">
+<figcaption align="left"><br/><b>IBM Carbon Icons</b></figcaption>
+</figure>
+
+<br/>
 
 Die Icons müssen heruntergeladen und im web Verzeichnis unter `dwd/icons/` platziert werden also z.b. unter `/var/www/html/weewx/dwd/icons/`.
 Siehe hierfür auch https://github.com/roe-dl/weewx-DWD#konfiguration-in-weewxconf. Die Einstellung `icons` sollte auf den selben Pfad zeigen: `icons='../dwd/icons'`.
