@@ -1,7 +1,7 @@
 Der Skin bietet von Haus aus die Möglichkeit, die verschiedenen Daten die von [weewx-DWD](https://github.com/roe-dl/weewx-DWD) bereitgestellt werden, darzstellen.
 
 <figure>
-<img src="https://raw.githubusercontent.com/Daveiano/weewx-wdc/25-add-support-for-weewx-dwd/test/e2e-tests/dwd/dwd-page.png" alt="DWD-Seite" style="width:50%">
+<img src="https://raw.githubusercontent.com/Daveiano/weewx-wdc/2.x/test/e2e-tests/dwd/dwd-page.png" alt="DWD-Seite" style="width:50%">
 <figcaption align = "left"><b>DWD-Seite im Skin</b></figcaption>
 </figure>
 
