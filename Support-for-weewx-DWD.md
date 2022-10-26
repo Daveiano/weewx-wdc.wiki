@@ -85,6 +85,7 @@ Eine Beispielkonfiguration in der skin.conf mit allen möglichen Optionen:
         text_forecast_VHDL = DWLG
         show_pressure_map = True
         show_warning_map = True
+        warning_map_filename = 'SchilderLZ.jpg'
         show_text_warnings = True
         show_warnings_on_front=BBL
         show_forecast = True
@@ -138,6 +139,8 @@ Zeigt Warnungen für Landkreise/Städte.
 `show_text_warnings` Zeige Warnungen in Textform für die festgelegten Landkreise und Städte. Diese müssen in der weewx.conf eingetragen werden, siehe https://github.com/roe-dl/weewx-DWD#konfiguration-in-weewxconf.
 
 `show_warnings_on_front` Zeigt die Warnungen für die gewählte Region auf der Startseite (z.B. `show_warnings_on_front=BBL`)
+
+`warning_map_filename` Dateiname der Warnkarte. Die Links für die verschiedenen Regionen können hier gefunden werden: https://www.dwd.de/DE/wetter/warnungen_aktuell/objekt_einbindung/objekteinbindung_node.html#doc582840bodyText6. Welche Warnkarte von weewx-DWD heruntergeladen wird, muss in [`wget-dwd`](https://github.com/roe-dl/weewx-DWD/blob/master/usr/local/bin/wget-dwd#L14) gesetzt werden.
 
 ### dwd-mosmix
 
