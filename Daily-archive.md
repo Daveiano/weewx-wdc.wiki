@@ -1,4 +1,4 @@
-The skin supports generating a `day-%Y-%m-%d.html` file for every day in the archive. These files can then be accesed via the statistics page:
+The skin supports generating a `day-%Y-%m-%d.html` file for every day in the archive (Thanks to @Jterrettaz for the suggestions in https://github.com/Daveiano/weewx-wdc/issues/67). These files can then be accesed via the statistics page:
 
 <figure>
 <img src="https://raw.githubusercontent.com/Daveiano/weewx-wdc/67-show-weather-data-for-a-specific-day/test/e2e-tests/basic/daily-archive.test.ts-snapshots/Daily-archive-Selector-3-firefox-linux.png" alt="Daily archive" style="width:50%">
