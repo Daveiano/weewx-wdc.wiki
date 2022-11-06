@@ -18,9 +18,6 @@ Simply comment this out or leave it empty to hide the tables on all pages:
 
 `stat_tile_observations` Define which observations should be shown in the [stat tiles](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#stat-tiles) (at the top of each page of the alternative layout, the classic layout uses a [table](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#conditions-table-classic-layout) instead of tiles). If you enable `windDir` or `windGustDir`, these will not be added as separate tiles (or rows in the classic layout), but be shown along with the corresponding `windSpeed` and `windGust`.
 
-`diagram_tile_observations` Define which observations to show as [diagrams](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#diagram-tiles). This can include definitions for combined diagrams. There are two different charts available for the wind direction: `windDir` will render a scatter diagram, `windRose` will render a [windrose chart](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#windrose).
-For guidance on how to configure combined diagrams, see [Combined diagrams](https://github.com/Daveiano/weewx-wdc/wiki/Configuration/#combined-diagrams)
-
 `stat_tile_winddir_ordinal` Show ordinals (S, E, SE, etc.) instead of degrees on the wind direction stat tile (alternative layout) and the [conditions table](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#conditions-table-classic-layout) (classic layout).
 
 `diagram_tile_winddir_ordinal` Show ordinals legend in wind direction diagram.
@@ -64,6 +61,8 @@ Define the `aggragate_interval` for the data tables for every context, eg. day o
 
 #### General
 
+The diagram definition in the skin.conf includes definitions for combined diagrams (eg. `outTemp` and `dewpoint`). There are two different charts available for the wind direction: `windDir` will render a scatter diagram, `windRose` will render a [windrose chart](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#windrose). For guidance on how to configure combined diagrams, see [Combined diagrams](https://github.com/Daveiano/weewx-wdc/wiki/Configuration/#combined-diagrams)
+
 For general behaviour changes, use the options under `[[line]]` and `[[bar]]`:
 
 ```
@@ -91,6 +90,18 @@ For general behaviour changes, use the options under `[[line]]` and `[[bar]]`:
 
 `enableLabel` Show the value as label on the bars (bar)
 
+`enableArea` Enable an colored area inside the line graph. Is the default for eg. `outHumidity` (line)
+
+`areaOpacity` Set the opacity of the area.
+
+`color`: Set the color of the bars/line (line and bar).
+
+`type` Line or bar.
+
+`aggregate_type` Aggregate data over a time period, aggregation types are eg. `avg`, `sum` or `max`, see https://www.weewx.com/docs/customizing.htm#Individual_line_options
+
+`aggregate_interval` The time period, in s, over which the data should be aggregated, see https://www.weewx.com/docs/customizing.htm#Individual_line_options
+
 `curve` Curve interpolation. One of basis, cardinal, catmullRom, linear, monotoneX, monotoneY, natural, step, stepAfter, stepBefore (line diagram)
 
 `yScaleMin`, `yScaleMax` and `yScaleOffset` Configure the y axis:
@@ -115,30 +126,40 @@ below `0`:
 
 However, you can change everything in the skin.conf. **And you probably need to** because some values only work with metric units, for example if you are showing pressure (barometer, pressure or altimeter) in inHg units, the default `yScaleOffset = 1` may be to big, and a smaller offset like `0.1` is more accurate for the inHg unit (this was implemented by default in [#37](https://github.com/Daveiano/weewx-wdc/issues/37), but since version 2.2.1 the user has full control over these properties and needs to update them accordingly).
 
-You can configure every diagram under the given observation key like:
+You can configure every diagram under the given observation key to define defaults like:
 
 ```
 [[diagrams]]
     ...
+    [[[barometer]]]
+        yScaleOffset = 1
+        type = line
+        enableArea = True
+        color = "#666666"
+    [[[windchill]]]
+        type = line
+        color = "#0099CC"
+    [[[heatindex]]]
+        type = line
+        color = "#610000"
     [[[windDir]]]
         curve = "basis"
+        lineWidth = 0
         yScaleMin = 0
         yScaleMax = 360
-    [[[radiation]]]
-        curve = "basis"
-        color = "black"
-        yScaleOffset = 150
-    [[[UV]]]
-        curve = "step"
-        lineWidth = 1
-    [[[rainRate]]]
-        curve = "linear"
-        enablePoints = False
+        type = line
+        color = "#161616"
     [[[windSpeed]]]
-        curve = "linear"
+        yScaleMin = 0
+        type = line
+        enableArea = True
+        color = "#ffc000"
     [[[windGust]]]
-        curve = "linear"
-        isInteractive = False
+        aggregate_type = "max"
+        yScaleMin = 0
+        type = line
+        enableArea = True
+        color = "#666666"
 ```
 
 `[[[heights]]]` Configure the height of the diagram tiles separate for each layout, classic and alternative per screen size.
@@ -152,25 +173,27 @@ max > 1920px <br/>
 
 #### Context specific settings
 
-Under the `[[[day]]]`, `[[[week]]]`, `[[[month]]]`, `[[[year]]]` and `[[[alttime]]]` keys, one can set a custom `aggregate_interval`. For the whole context, eg. for all diagrams on the week.html page:
+Under the `[[[day]]]`, `[[[week]]]`, `[[[month]]]`, `[[[year]]]` and `[[[alttime]]]` keys, one can set a custom `aggregate_interval` or any other possible option, see [[[`diagrams`]]](#diagrams). For the whole context, eg. for all diagrams on the week.html page:
 
 ```
 [[[week]]]
+    color = red
     aggregate_interval = 7200  # 2 hours
 ```
 
-You can optionally set custom a custom `aggregate_interval` for any observation, like:
+You can optionally set custom options for any observation, like:
 
 ```
 [[[month]]]
     aggregate_interval = 21600  # 6 hours
     [[[[ET]]]]
         aggregate_interval = 172800  # 2 days
+        color = black
     [[[[rain]]]]
         aggregate_interval = 172800  # 2 days
 ```
 
-**Note:** The `aggregate_interval` can only be set by context, not for an observation in general. (While the `aggregate_type` can only be set for an observation, not by context).
+**Note:** The `aggregate_interval` can only be set by context, not for an observation in general.
 
 #### Combined diagrams
 
