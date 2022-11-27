@@ -1,3 +1,7 @@
+## ObservationBindings
+
+For more info, please see [Custom data bindings](https://github.com/Daveiano/weewx-wdc/wiki/Custom-data-bindings).
+
 ## Extras
 
 `base_path` Set the base path for your weewx-wdc installation. If the skin is deployed to the root of your webserver, you do not need to change this. If you are hosting the skin in eg: `www.your-domain.com/weewx/wdc-skin/`, the `basePath` should be set to `/weewx/wdc-skin/`.
