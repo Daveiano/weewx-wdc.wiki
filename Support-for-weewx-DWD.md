@@ -1,4 +1,4 @@
-Der Skin bietet von Haus aus die Möglichkeit, die verschiedenen Daten die von [weewx-DWD](https://github.com/roe-dl/weewx-DWD) bereitgestellt werden, darzstellen.
+Der Skin bietet von Haus aus die Möglichkeit, die verschiedenen Daten die von [weewx-DWD](https://github.com/roe-dl/weewx-DWD) bereitgestellt werden, darzustellen.
 
 <figure>
 <img src="https://raw.githubusercontent.com/Daveiano/weewx-wdc/2.x/test/e2e-tests/dwd/dwd-page.png" alt="DWD-Seite" style="width:50%">
