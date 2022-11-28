@@ -62,8 +62,6 @@ Standardmäßig werden die Icons vom DWD benutzt, wenn die Carbon Icons genutzt 
 
 Wenn dwd-mosmix verwendet wird, wird die Wettervorhersage sowohl auf der Startseite, als auch auf der DWD-Seite angezeigt. Auf der DWD-Seite können noch zusätzliche Daten angezeigt werden, wie z.B. Vorhersage in Textform, Wetterwarnungen oder Wetterkarten.
 
-**TODO Screenshot Forecast Front**
-
 Um die DWD-Seite zu aktivieren, muss in der skin.conf der entsprechende Teil entkommentiert werden:
 
 ```
@@ -166,7 +164,7 @@ Wenn die Karten verwendet werden, müssen sie in die skin.conf eingetragen werde
     copy_always = dwd/bwk_bodendruck_na_ana.png, dwd/SchilderLZ.jpg, dwd/bwk_bodendruck_weu_ana.png
 ```
 
-<figure>
-<img src="https://raw.githubusercontent.com/Daveiano/weewx-wdc/25-add-support-for-weewx-dwd/test/e2e-tests/dwd/forecast-front.png" alt="DWD-Vorhersage auf Startseite" style="width:50%">
-<figcaption align = "left"><b>DWD Vorhersage und Luftdruckkarte auf Startseite</b></figcaption>
+<figure style="width:100%; display: block;">
+<img src="https://raw.githubusercontent.com/Daveiano/weewx-wdc/2.x/test/e2e-tests/dwd/forecast-front.png" alt="DWD-Vorhersage auf Startseite" style="width:50%">
+<figcaption align="left"><br/><b>Vorhersage auf der Startseite</b></figcaption>
 </figure>
