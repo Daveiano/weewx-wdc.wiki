@@ -3,18 +3,6 @@ but a fork of it: https://github.com/chaunceygardiner/weewx-forecast. The origin
 
 For help on configuring the extension, see https://github.com/chaunceygardiner/weewx-forecast.
 
-Then, add `user.forecast.ForecastVariables` to `[CheetahGenerator].search_list_extensions` in weewx-wdc skin.conf.
-
-It should look like this
-
-```
-...
-[CheetahGenerator]
-    encoding = html_entities
-    search_list_extensions = user.weewx_wdc.WdcGeneralUtil, user.weewx_wdc.WdcStatsUtil, user.weewx_wdc.WdcDiagramUtil, user.weewx_wdc.WdcCelestialUtil, user.weewx_wdc.WdcArchiveUtil, user.weewx_wdc.WdcTableUtil, user.weewx_wdc.WdcForecastUtil, user.forecast.ForecastVariables
-...
-```
-
 ## Configuration
 
 Located in skin.conf, section `[Extras]`:
