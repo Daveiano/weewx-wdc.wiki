@@ -22,12 +22,24 @@ Simply comment this out or leave it empty to hide the tables on all pages:
 
 `stat_tile_observations` Define which observations should be shown in the [stat tiles](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#stat-tiles) (at the top of each page of the alternative layout, the classic layout uses a [table](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#conditions-table-classic-layout) instead of tiles). If you enable `windDir` or `windGustDir`, these will not be added as separate tiles (or rows in the classic layout), but be shown along with the corresponding `windSpeed` and `windGust`.
 
-`stat_tile_winddir_ordinal` Show ordinals (S, E, SE, etc.) instead of degrees on the wind direction stat tile (alternative layout) and the [conditions table](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#conditions-table-classic-layout) (classic layout).
+`stat_tiles_show_min`, `stat_tiles_show_max` and `stat_tiles_show_sum`
+Changes the aggregation type (min/max/sum) of the stat tile main values and the display of min/max or sum values (eg. for the `outTemp` on the "Current Page": if there are 15°C outside (min value for that day is 12.6°C, max is 20,8°C), the main value will be 15°C and the displayed min value will be 12.6°C, the max value will be 20,8°C).
 
-`diagram_tile_winddir_ordinal` Show ordinals legend in wind direction diagram.
+<figure>
+<img src="https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-94-wiki-screnshot.png" alt="Stat tiles settings" style="width:50%">
+<figcaption align = "left"><b>Main values: 20,9°C outTemp, 0,00cm rain, 0,00cm/h rainRate. outTemp shows the min and max values. Rain shows the total value and rainRate shows only the max value.</b></figcaption>
+</figure>
+
+The "Current Page" always shows the current not-aggregated value for the main value, while all other pages (week, month, year, etc.) will show the value with the aggragate type specified via `stat_tiles_show_max` or `stat_tiles_show_sum`. If an observation does not appear in `stat_tiles_show_max` or `stat_tiles_show_sum`, the aggragtion type `avg` will be used.
+`stat_tiles_show_min` - For all observations that are listed here, the tile will show the min value (daily, weekly, monthly, etc.)
+**Note** The Conditions table (part of the classic layout) always shows the min and max values for every observation. But it uses `stat_tiles_show_sum` to differentiate between `avg` and `sum` display.
 
 `show_min_max_time_day` ,`show_min_max_time_yesterday`, `show_min_max_time_week` and `show_min_max_time_month`
 By default, the date/time when the min and max values where reached are only shown on the year and statistics pages. Set any of these to `True` to show the date/time also on the other pages (will be shown in the stat tiles (alternative layout) or in the conditions table (classic layout)).
+
+`stat_tile_winddir_ordinal` Show ordinals (S, E, SE, etc.) instead of degrees on the wind direction stat tile (alternative layout) and the [conditions table](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#conditions-table-classic-layout) (classic layout).
+
+`diagram_tile_winddir_ordinal` Show ordinals legend in wind direction diagram.
 
 `windRose_colors` The skin uses six different scales for the [windrose](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#windrose), each with its own colour, by default:
 
