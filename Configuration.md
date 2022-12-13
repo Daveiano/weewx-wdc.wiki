@@ -248,6 +248,34 @@ For a combined diagram of Temperature and Dew point:
 
 `# 7` Optionally, define a colour.
 
+#### Adding markers to diagrams
+
+Per default, the combined diagrams `temp_min_max_avg`, `tempdew`, `windchill_heatindex` and the single diagram `appTemp` will include a marker at 0°C.
+
+<figure style="width:50%; display: block;">
+<img src="https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-temp-minmax-marker.png" alt="Marker" style="width:50%">
+</figure>
+
+The default marker config is the following:
+
+```
+[[[[temp_min_max_avg]]]]
+    label = "Temperature Min/Max/Avg"
+    pointSize = 3
+    yScaleOffset = 0.5
++   markerValue = 0
++   markerColor = "#00BFFF"
+    [[[[[obs]]]]]
+        [[[[[[outTemp_min]]]]]]
+            observation = "outTemp"
+            aggregate_type = "min"
+            color = "#0198E1"
+        [[[[[[outTemp_average]]]]]]
+            ...
+```
+
+Where `markerValue` sets the value (in the configured unit of the observation) and `markerColor`sets the color of the marker. You can optionally specify `markerLabel`. If no label is specified the fallback will be value + unit (e.g. `0 °C`).
+
 ## Customizing units
 
 You can configure observations to use another unit (of the same `unit_group` as the original unit) in the diagrams. For example if you want to display the `rainRate` diagram on the current page with mm/h instead of cm/h you could do the following:
