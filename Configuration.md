@@ -248,6 +248,115 @@ For a combined diagram of Temperature and Dew point:
 
 `# 7` Optionally, define a colour.
 
+## Customizing units
+
+You can configure observations to use another unit (of the same `unit_group` as the original unit) in the diagrams. For example if you want to display the `rainRate` diagram on the current page with mm/h instead of cm/h you could do the following:
+
+```diff
+[[[week]]]
+    aggregate_interval = 1800 # 30 minutes
+    [[[[observations]]]]
+        [[[[[tempdew]]]]]
+        [[[[[outHumidity]]]]]
+        [[[[[barometer]]]]]
+        [[[[[windchill_heatindex]]]]]
+        [[[[[wind]]]]]
+        [[[[[windDir]]]]]
+        [[[[[windRose]]]]]
+        [[[[[rain]]]]]
+            aggregate_interval = 7200  # 2 hours
+        [[[[[rainRate]]]]]
++           unit = mm_per_hour
+        [[[[[UV]]]]]
+```
+
+You can also configure the unit for combined diagrams (also for single observations under the `obs` key):
+
+```
+[[[[temp_min_max_avg]]]]
+    label = "Temperature Min/Max/Avg"
+    pointSize = 3
+    yScaleOffset = 0.5
+    unit = degree_F
+    [[[[[obs]]]]]
+        [[[[[[outTemp_min]]]]]]
+            observation = "outTemp"
+            aggregate_type = "min"
+            color = "#0198E1"
+        [[[[[[outTemp_average]]]]]]
+            observation = "outTemp"
+            aggregate_type = "avg"
+            color = "#666666"
+        [[[[[[outTemp_max]]]]]]
+            observation = "outTemp"
+            aggregate_type = "max"
+            color = "#8B0000"
+```
+
+## Customizing rounding
+
+Optionally, the rounding can be configured for the diagarams and for the tables. The main configuration is available in `DisplayOptions > Rounding`. Diagram-specific settings are available in `DisplayOptions > diagrams > Rounding`, table-specific settings in `DisplayOptions > tables > Rounding`.
+
+```
+[DisplayOptions]
+    ...
+    [[Rounding]]
+        barometer = 3
+
+    [[tables]]
+        [[Rounding]]
+            barometer = 3
+        [[[day]]]
+            aggregate_interval = 3600  # 1 hour
+        [[[week]]]
+            aggregate_interval = 21600  # 6 hours
+        [[[month]]]
+            aggregate_interval = 43200  # 12 hours
+        [[[year]]]
+            aggregate_interval = 86400  # 1 day
+        [[[alltime]]]
+            aggregate_interval = 86400  # 1 day
+
+    [[diagrams]]
+        [[[Rounding]]]
+            barometer = 3
+```
+
+Rounding is also configurable per context:
+
+```diff
+[[[week]]]
+    aggregate_interval = 7200  # 2 hours
+    [[[[observations]]]]
+        [[[[[tempdew]]]]]
+        [[[[[outHumidity]]]]]
+        [[[[[barometer]]]]]
++           rounding = 1
+```
+
+And for combined diagrams:
+
+```diff
+[[[[temp_min_max_avg]]]]
+    label = "Temperature Min/Max/Avg"
+    pointSize = 3
+    yScaleOffset = 0.5
++   rounding = 0
+    [[[[[obs]]]]]
+        [[[[[[outTemp_min]]]]]]
+            observation = "outTemp"
+            aggregate_type = "min"
+            color = "#0198E1"
+        [[[[[[outTemp_average]]]]]]
+            observation = "outTemp"
+            aggregate_type = "avg"
+            color = "#666666"
+        [[[[[[outTemp_max]]]]]]
+            observation = "outTemp"
+            aggregate_type = "max"
+            color = "#8B0000"
+```
+
 ## Yesterday page
 
 The skin contains an optional Yesterdays page, which can be enabled by un-commenting the `[[[yesterday]]]` section in the skin.conf under `[CheetahGenerator][[ToDate]]`:
