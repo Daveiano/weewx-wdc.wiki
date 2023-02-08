@@ -72,7 +72,7 @@ Define the `aggragate_interval` for the data tables for every context, eg. day o
     [[[year]]]
         aggregate_interval = 86400  # 1 day
     [[[alltime]]]
-        aggregate_interval = 86400  # 1 day
+        aggregate_interval = day  # 1 day
 ```
 
 ### `[[diagrams]]`
@@ -118,7 +118,7 @@ For general behaviour changes, use the options under `[[line]]` and `[[bar]]`:
 
 `aggregate_type` Aggregate data over a time period, aggregation types are eg. `avg`, `sum` or `max`, see https://www.weewx.com/docs/customizing.htm#Individual_line_options
 
-`aggregate_interval` The time period, in s, over which the data should be aggregated, see https://www.weewx.com/docs/customizing.htm#Individual_line_options
+`aggregate_interval` The time period, in s, over which the data should be aggregated, see https://www.weewx.com/docs/customizing.htm#Individual_line_options. A period name (day, week, month, year) is also valid here.
 
 `curve` Curve interpolation. One of basis, cardinal, catmullRom, linear, monotoneX, monotoneY, natural, step, stepAfter, stepBefore (line diagram)
 
@@ -345,7 +345,7 @@ Optionally, the rounding can be configured for the diagarams and for the tables.
         [[[year]]]
             aggregate_interval = 86400  # 1 day
         [[[alltime]]]
-            aggregate_interval = 86400  # 1 day
+            aggregate_interval = day  # 1 day
 
     [[diagrams]]
         [[[Rounding]]]
