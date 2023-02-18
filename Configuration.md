@@ -276,7 +276,7 @@ The default marker config is the following:
             ...
 ```
 
-Where `markerValue` sets the value (in the configured unit of the observation) and `markerColor`sets the color of the marker. You can optionally specify `markerLabel`. If no label is specified the fallback will be value + unit (e.g. `0 °C`).
+Where `markerValue` sets the value (in the configured unit of the observation) and `markerColor` sets the color of the marker. You can optionally specify `markerLabel`. If no label is specified the fallback will be "value + unit" (e.g. `0 °C`).
 
 ## Customizing units
 
