@@ -57,6 +57,40 @@ When changing the colours, you can also use rgb() values or just something like 
 `windRose_show_beaufort` When set to False, the scale of the windrose will be in your configured windspeed units (mph, km/h or m/s) instead
 of showing the Beaufort values. E.g. if you are using metric units, "6–11 km/h" will be shown instead of "Beaufort 2".
 
+`climatogram_enable_stats` and `climatogram_enable_year_stats = True` Enable a combined chart which shows the rain (as bar chart) along the average temperature (as line chart) in one chart. The climatogram will be shown on the statistcs page (`climatogram_enable_stats`) and the yearly archive pages (`climatogram_enable_year_stats`).You can configure the chart as you like, use `climatogram_year` and `climatogram_stats` under the `combined_observations` key to configure the charts.
+
+Default configuration:
+
+```
+[[[[climatogram_year]]]]
+    label = "Climatogram"
+    curve="natural"
+    aggregate_interval = month
+    [[[[[obs]]]]]
+        [[[[[[rain]]]]]]
+            observation = "rain"
+        [[[[[[outTemp]]]]]]
+            observation = "outTemp"
+
+[[[[climatogram_statistics]]]]
+    label = "Climatogram"
+    curve="natural"
+    aggregate_interval = year
+    [[[[[obs]]]]]
+        [[[[[[rain]]]]]]
+            observation = "rain"
+        [[[[[[outTemp]]]]]]
+            observation = "outTemp"
+```
+
+### `ENABLE_D3_DIAGRAMS`
+
+Feature Flag, when set to `True` the line and bar charts will be rendered with an own implementation I wrote with [D3.js](https://d3js.org/), which enables combined charts of different types, e.g. combined line and bar charts or combining observations of different (up to 2) units. This was added with the release of v3.0.0 and will be the default in a later version of the skin (which removes the dependencies on nivo/line and nivo/bar).
+
+The new charts support all configurations from the previous implementation, so you should be able to use the same features (and even more) when the Feature Flag is set to `True`.
+
+Please feel free to enable the new charts, experiment with it and give feedback! Once considered stable, the feature flag will disappear and the new charts will be added as the default in a future release.
+
 ### `[[tables]]`
 
 Define the `aggragate_interval` for the data tables for every context, eg. day or month.
