@@ -10,7 +10,23 @@ For more info, please see [Custom data bindings](https://github.com/Daveiano/wee
 
 `github_link` Set to `False` to disable.
 
-`radar_img` and `radar_url` Same as in the default Seasons Skin. Will be shown in the ["Forecast & Radar section"](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#forecast--radar).
+~~`radar_img` and `radar_url` Same as in the default Seasons Skin~~. Will be shown in the ["Forecast & Radar section"](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#forecast--radar).
+
+`radar_img` and `radar_url` have been replaced by `radar_html` in v3.0.0, which accepts full HTML code to allow for inserting for example iFrames. If you used both `radar_img` and `radar_url` in a previous version you can easily migrate these to `radar_html` as:
+
+```
+radar_html = '<a href="your_radar_url"><img src="your_radar_img" alt="Radar" loading="lazy" /></a>'
+```
+
+Please replace `your_radar_url` and `your_radar_img` with actual values.
+
+If you were using just `radar_img`, migrate to:
+
+```
+radar_html = '<img src="your_radar_img" alt="Radar" loading="lazy" />'
+```
+
+**Important:** When using iFrame codes, you need to specify a width and a height for the iFrame, use `100%` as with and something between 400px and 500px as height, eg: `<iframe width="100%" height="450px" src="https://embed.windy.com/embed2.html?lat=41.935&lon=-85.430..." />`.
 
 ## DisplayOptions
 
@@ -89,7 +105,7 @@ Feature Flag, when set to `True` the line and bar charts will be rendered with a
 
 The new charts support all configurations from the previous implementation, so you should be able to use the same features (and even more) when the Feature Flag is set to `True`.
 
-Please feel free to enable the new charts, experiment with it and give feedback! Once considered stable, the feature flag will disappear and the new charts will be added as the default in a future release.
+Please feel free to enable the new charts, experiment with it and give feedback (you can use GH-117)! Once considered stable, the feature flag will disappear and the new charts will be added as the default in a future release.
 
 ### `[[tables]]`
 
@@ -458,8 +474,7 @@ Your weewx.conf file could look like something like this:
     enable = True
     lang = en
     [[[Extras]]]
-        radar_img = https://my-personalized-radar-image
-        radar_url = https://my-personalized-radar-url
+        radar_html = '<a href="https://www.dwd.de/DE/leistungen/radarbild_film/radarbild_film.html"><img src="https://www.dwd.de/DWD/wetter/radar/radfilm_sac_akt.gif" alt="Radar" loading="lazy" /></a>'
     [[[DisplayOptions]]]
         layout = 'classic'
         [[[[diagrams]]]]
