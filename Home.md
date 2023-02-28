@@ -18,6 +18,8 @@ For a complete list of all changes see the [changelog](https://github.com/Daveia
 
 **A:** You are using a WeeWX version prior to V4.10. There are two options: Update WeeWX to the latest version or change `$station.uptime.long_form` and `$station.os_uptime.long_form` to `$station.uptime` and `$station.os_uptime` in [includes/footer.inc](https://github.com/Daveiano/weewx-wdc/blob/3.x/skins/weewx-wdc/includes/footer.inc#L10). For more information please have a look at the [WeeWX Upgrade guide](http://www.weewx.com/docs/upgrading.htm#Breaking_changes_for_skins_that_use_delta_times).
 
+---
+
 **Q: The graphs are showing very odd lines**
 
 **A:** This is likely because your data is not continuous. For example, if using a weewx test system which is only occasionally started with the simulator driver. This results in "holes in the data". The default `curve` type `natural` interpolates this in some "special way". This problem should be solved once your station gathers data continuously. Another way to change this is by changing the `curve` of the chart, see https://github.com/Daveiano/weewx-wdc/wiki/Configuration#diagrams
