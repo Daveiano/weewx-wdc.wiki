@@ -1,8 +1,32 @@
+## ObservationBindings
+
+For more info, please see [Custom data bindings](https://github.com/Daveiano/weewx-wdc/wiki/Custom-data-bindings).
+
 ## Extras
+
+`base_path` Set the base path for your weewx-wdc installation. If the skin is deployed to the root of your webserver, you do not need to change this. If you are hosting the skin in eg: `www.your-domain.com/weewx/wdc-skin/`, the `basePath` should be set to `/weewx/wdc-skin/`.
+
+`refresh_interval` If activated the Fontpage (index.html) will be automatically be refreshed in the browser every 300 seconds. Also see https://en.wikipedia.org/wiki/Meta_refresh
 
 `github_link` Set to `False` to disable.
 
-`radar_img` and `radar_url` Same as in the default Seasons Skin. Will be shown in the ["Forecast & Radar section"](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#forecast--radar).
+~~`radar_img` and `radar_url` Same as in the default Seasons Skin~~. Will be shown in the ["Forecast & Radar section"](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#forecast--radar).
+
+`radar_img` and `radar_url` have been replaced by `radar_html` in v3.0.0, which accepts full HTML code to allow for inserting for example iFrames. If you used both `radar_img` and `radar_url` in a previous version you can easily migrate these to `radar_html` as:
+
+```
+radar_html = '<a href="your_radar_url"><img src="your_radar_img" alt="Radar" loading="lazy" /></a>'
+```
+
+Please replace `your_radar_url` and `your_radar_img` with actual values.
+
+If you were using just `radar_img`, migrate to:
+
+```
+radar_html = '<img src="your_radar_img" alt="Radar" loading="lazy" />'
+```
+
+**Important:** When using iFrame codes, you need to specify a width and a height for the iFrame, use `100%` as with and something between 400px and 500px as height, eg: `<iframe width="100%" height="450px" src="https://embed.windy.com/embed2.html?lat=41.935&lon=-85.430..." />`.
 
 ## DisplayOptions
 
@@ -16,15 +40,24 @@ Simply comment this out or leave it empty to hide the tables on all pages:
 
 `stat_tile_observations` Define which observations should be shown in the [stat tiles](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#stat-tiles) (at the top of each page of the alternative layout, the classic layout uses a [table](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#conditions-table-classic-layout) instead of tiles). If you enable `windDir` or `windGustDir`, these will not be added as separate tiles (or rows in the classic layout), but be shown along with the corresponding `windSpeed` and `windGust`.
 
-`diagram_tile_observations` Define which observations to show as [diagrams](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#diagram-tiles). This can include definitions for combined diagrams. There are two different charts available for the wind direction: `windDir` will render a scatter diagram, `windRose` will render a [windrose chart](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#windrose).
-For guidance on how to configure combined diagrams, see [Combined diagrams](https://github.com/Daveiano/weewx-wdc/wiki/Configuration/#combined-diagrams)
+`stat_tiles_show_min`, `stat_tiles_show_max` and `stat_tiles_show_sum`
+Changes the aggregation type (min/max/sum) of the stat tile main values and the display of min/max or sum values (eg. for the `outTemp` on the "Current Page": if there are 15°C outside (min value for that day is 12.6°C, max is 20,8°C), the main value will be 15°C and the displayed min value will be 12.6°C, the max value will be 20,8°C).
+
+<figure>
+<img src="https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-94-wiki-screnshot.png" alt="Stat tiles settings" style="width:50%">
+<figcaption align = "left"><b>Main values: 20,9°C outTemp, 0,00cm rain, 0,00cm/h rainRate. outTemp shows the min and max values. Rain shows the total value and rainRate shows only the max value.</b></figcaption>
+</figure>
+
+The "Current Page" always shows the current not-aggregated value for the main value, while all other pages (week, month, year, etc.) will show the value with the aggragate type specified via `stat_tiles_show_max` or `stat_tiles_show_sum`. If an observation does not appear in `stat_tiles_show_max` or `stat_tiles_show_sum`, the aggragtion type `avg` will be used.
+`stat_tiles_show_min` - For all observations that are listed here, the tile will show the min value (daily, weekly, monthly, etc.)
+**Note** The Conditions table (part of the classic layout) always shows the min and max values for every observation. But it uses `stat_tiles_show_sum` to differentiate between `avg` and `sum` display.
+
+`show_min_max_time_day` ,`show_min_max_time_yesterday`, `show_min_max_time_week` and `show_min_max_time_month`
+By default, the date/time when the min and max values where reached are only shown on the year and statistics pages. Set any of these to `True` to show the date/time also on the other pages (will be shown in the stat tiles (alternative layout) or in the conditions table (classic layout)).
 
 `stat_tile_winddir_ordinal` Show ordinals (S, E, SE, etc.) instead of degrees on the wind direction stat tile (alternative layout) and the [conditions table](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#conditions-table-classic-layout) (classic layout).
 
 `diagram_tile_winddir_ordinal` Show ordinals legend in wind direction diagram.
-
-`show_min_max_time_day` ,`show_min_max_time_yesterday`, `show_min_max_time_week` and `show_min_max_time_month`
-By default, the date/time when the min and max values where reached are only shown on the year and statistics pages. Set any of these to `True` to show the date/time also on the other pages (will be shown in the stat tiles (alternative layout) or in the conditions table (classic layout)).
 
 `windRose_colors` The skin uses six different scales for the [windrose](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#windrose), each with its own colour, by default:
 
@@ -39,6 +72,40 @@ When changing the colours, you can also use rgb() values or just something like 
 
 `windRose_show_beaufort` When set to False, the scale of the windrose will be in your configured windspeed units (mph, km/h or m/s) instead
 of showing the Beaufort values. E.g. if you are using metric units, "6–11 km/h" will be shown instead of "Beaufort 2".
+
+`climatogram_enable_stats` and `climatogram_enable_year_stats = True` Enable a combined chart which shows the rain (as bar chart) along the average temperature (as line chart) in one chart. The climatogram will be shown on the statistcs page (`climatogram_enable_stats`) and the yearly archive pages (`climatogram_enable_year_stats`).You can configure the chart as you like, use `climatogram_year` and `climatogram_stats` under the `combined_observations` key to configure the charts.
+
+Default configuration:
+
+```
+[[[[climatogram_year]]]]
+    label = "Climatogram"
+    curve="natural"
+    aggregate_interval = month
+    [[[[[obs]]]]]
+        [[[[[[rain]]]]]]
+            observation = "rain"
+        [[[[[[outTemp]]]]]]
+            observation = "outTemp"
+
+[[[[climatogram_statistics]]]]
+    label = "Climatogram"
+    curve="natural"
+    aggregate_interval = year
+    [[[[[obs]]]]]
+        [[[[[[rain]]]]]]
+            observation = "rain"
+        [[[[[[outTemp]]]]]]
+            observation = "outTemp"
+```
+
+### `ENABLE_D3_DIAGRAMS`
+
+Feature Flag, when set to `True` the line and bar charts will be rendered with an own implementation I wrote with [D3.js](https://d3js.org/), which enables combined charts of different types, e.g. combined line and bar charts or combining observations of different (up to 2) units. This was added with the release of v3.0.0 and will be the default in a later version of the skin (which removes the dependencies on nivo/line and nivo/bar).
+
+The new charts support all configurations from the previous implementation, so you should be able to use the same features (and even more) when the Feature Flag is set to `True`.
+
+Please feel free to enable the new charts, experiment with it and give feedback (you can use GH-117)! Once considered stable, the feature flag will disappear and the new charts will be added as the default in a future release.
 
 ### `[[tables]]`
 
@@ -55,12 +122,14 @@ Define the `aggragate_interval` for the data tables for every context, eg. day o
     [[[year]]]
         aggregate_interval = 86400  # 1 day
     [[[alltime]]]
-        aggregate_interval = 86400  # 1 day
+        aggregate_interval = day  # 1 day
 ```
 
 ### `[[diagrams]]`
 
 #### General
+
+The diagram definition in the skin.conf includes definitions for combined diagrams (eg. `outTemp` and `dewpoint`). There are two different charts available for the wind direction: `windDir` will render a scatter diagram, `windRose` will render a [windrose chart](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#windrose). For guidance on how to configure combined diagrams, see [Combined diagrams](https://github.com/Daveiano/weewx-wdc/wiki/Configuration/#combined-diagrams)
 
 For general behaviour changes, use the options under `[[line]]` and `[[bar]]`:
 
@@ -89,6 +158,18 @@ For general behaviour changes, use the options under `[[line]]` and `[[bar]]`:
 
 `enableLabel` Show the value as label on the bars (bar)
 
+`enableArea` Enable an colored area inside the line graph. Is the default for eg. `outHumidity` (line)
+
+`areaOpacity` Set the opacity of the area.
+
+`color`: Set the color of the bars/line (line and bar).
+
+`type` Line or bar.
+
+`aggregate_type` Aggregate data over a time period, aggregation types are eg. `avg`, `sum` or `max`, see https://www.weewx.com/docs/customizing.htm#Individual_line_options
+
+`aggregate_interval` The time period, in s, over which the data should be aggregated, see https://www.weewx.com/docs/customizing.htm#Individual_line_options. A period name (day, week, month, year) is also valid here.
+
 `curve` Curve interpolation. One of basis, cardinal, catmullRom, linear, monotoneX, monotoneY, natural, step, stepAfter, stepBefore (line diagram)
 
 `yScaleMin`, `yScaleMax` and `yScaleOffset` Configure the y axis:
@@ -113,30 +194,40 @@ below `0`:
 
 However, you can change everything in the skin.conf. **And you probably need to** because some values only work with metric units, for example if you are showing pressure (barometer, pressure or altimeter) in inHg units, the default `yScaleOffset = 1` may be to big, and a smaller offset like `0.1` is more accurate for the inHg unit (this was implemented by default in [#37](https://github.com/Daveiano/weewx-wdc/issues/37), but since version 2.2.1 the user has full control over these properties and needs to update them accordingly).
 
-You can configure every diagram under the given observation key like:
+You can configure every diagram under the given observation key to define defaults like:
 
 ```
 [[diagrams]]
     ...
+    [[[barometer]]]
+        yScaleOffset = 1
+        type = line
+        enableArea = True
+        color = "#666666"
+    [[[windchill]]]
+        type = line
+        color = "#0099CC"
+    [[[heatindex]]]
+        type = line
+        color = "#610000"
     [[[windDir]]]
         curve = "basis"
+        lineWidth = 0
         yScaleMin = 0
         yScaleMax = 360
-    [[[radiation]]]
-        curve = "basis"
-        color = "black"
-        yScaleOffset = 150
-    [[[UV]]]
-        curve = "step"
-        lineWidth = 1
-    [[[rainRate]]]
-        curve = "linear"
-        enablePoints = False
+        type = line
+        color = "#161616"
     [[[windSpeed]]]
-        curve = "linear"
+        yScaleMin = 0
+        type = line
+        enableArea = True
+        color = "#ffc000"
     [[[windGust]]]
-        curve = "linear"
-        isInteractive = False
+        aggregate_type = "max"
+        yScaleMin = 0
+        type = line
+        enableArea = True
+        color = "#666666"
 ```
 
 `[[[heights]]]` Configure the height of the diagram tiles separate for each layout, classic and alternative per screen size.
@@ -150,25 +241,27 @@ max > 1920px <br/>
 
 #### Context specific settings
 
-Under the `[[[day]]]`, `[[[week]]]`, `[[[month]]]`, `[[[year]]]` and `[[[alttime]]]` keys, one can set a custom `aggregate_interval`. For the whole context, eg. for all diagrams on the week.html page:
+Under the `[[[day]]]`, `[[[week]]]`, `[[[month]]]`, `[[[year]]]` and `[[[alttime]]]` keys, one can set a custom `aggregate_interval` or any other possible option, see [[[`diagrams`]]](#diagrams). For the whole context, eg. for all diagrams on the week.html page:
 
 ```
 [[[week]]]
+    color = red
     aggregate_interval = 7200  # 2 hours
 ```
 
-You can optionally set custom a custom `aggregate_interval` for any observation, like:
+You can optionally set custom options for any observation, like:
 
 ```
 [[[month]]]
     aggregate_interval = 21600  # 6 hours
     [[[[ET]]]]
         aggregate_interval = 172800  # 2 days
+        color = black
     [[[[rain]]]]
         aggregate_interval = 172800  # 2 days
 ```
 
-**Note:** The `aggregate_interval` can only be set by context, not for an observation in general. (While the `aggregate_type` can only be set for an observation, not by context).
+**Note:** The `aggregate_interval` can only be set by context, not for an observation in general.
 
 #### Combined diagrams
 
@@ -207,6 +300,143 @@ For a combined diagram of Temperature and Dew point:
 
 `# 7` Optionally, define a colour.
 
+#### Adding markers to diagrams
+
+Per default, the combined diagrams `temp_min_max_avg`, `tempdew`, `windchill_heatindex` and the single diagram `appTemp` will include a marker at 0°C.
+
+<figure style="width:50%; display: block;">
+<img src="https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-temp-minmax-marker.png" alt="Marker" style="width:50%">
+</figure>
+
+The default marker config is the following:
+
+```
+[[[[temp_min_max_avg]]]]
+    label = "Temperature Min/Max/Avg"
+    pointSize = 3
+    yScaleOffset = 0.5
++   markerValue = 0
++   markerColor = "#00BFFF"
+    [[[[[obs]]]]]
+        [[[[[[outTemp_min]]]]]]
+            observation = "outTemp"
+            aggregate_type = "min"
+            color = "#0198E1"
+        [[[[[[outTemp_average]]]]]]
+            ...
+```
+
+Where `markerValue` sets the value (in the configured unit of the observation) and `markerColor` sets the color of the marker. You can optionally specify `markerLabel`. If no label is specified the fallback will be "value + unit" (e.g. `0 °C`).
+
+## Customizing units
+
+You can configure observations to use another unit (of the same `unit_group` as the original unit) in the diagrams. For example if you want to display the `rainRate` diagram on the current page with mm/h instead of cm/h you could do the following:
+
+```diff
+[[[week]]]
+    aggregate_interval = 1800 # 30 minutes
+    [[[[observations]]]]
+        [[[[[tempdew]]]]]
+        [[[[[outHumidity]]]]]
+        [[[[[barometer]]]]]
+        [[[[[windchill_heatindex]]]]]
+        [[[[[wind]]]]]
+        [[[[[windDir]]]]]
+        [[[[[windRose]]]]]
+        [[[[[rain]]]]]
+            aggregate_interval = 7200  # 2 hours
+        [[[[[rainRate]]]]]
++           unit = mm_per_hour
+        [[[[[UV]]]]]
+```
+
+You can also configure the unit for combined diagrams (also for single observations under the `obs` key):
+
+```
+[[[[temp_min_max_avg]]]]
+    label = "Temperature Min/Max/Avg"
+    pointSize = 3
+    yScaleOffset = 0.5
+    unit = degree_F
+    [[[[[obs]]]]]
+        [[[[[[outTemp_min]]]]]]
+            observation = "outTemp"
+            aggregate_type = "min"
+            color = "#0198E1"
+        [[[[[[outTemp_average]]]]]]
+            observation = "outTemp"
+            aggregate_type = "avg"
+            color = "#666666"
+        [[[[[[outTemp_max]]]]]]
+            observation = "outTemp"
+            aggregate_type = "max"
+            color = "#8B0000"
+```
+
+## Customizing rounding
+
+Optionally, the rounding can be configured for the diagarams and for the tables. The main configuration is available in `DisplayOptions > Rounding`. Diagram-specific settings are available in `DisplayOptions > diagrams > Rounding`, table-specific settings in `DisplayOptions > tables > Rounding`.
+
+```
+[DisplayOptions]
+    ...
+    [[Rounding]]
+        barometer = 3
+
+    [[tables]]
+        [[Rounding]]
+            barometer = 3
+        [[[day]]]
+            aggregate_interval = 3600  # 1 hour
+        [[[week]]]
+            aggregate_interval = 21600  # 6 hours
+        [[[month]]]
+            aggregate_interval = 43200  # 12 hours
+        [[[year]]]
+            aggregate_interval = 86400  # 1 day
+        [[[alltime]]]
+            aggregate_interval = day  # 1 day
+
+    [[diagrams]]
+        [[[Rounding]]]
+            barometer = 3
+```
+
+Rounding is also configurable per context:
+
+```diff
+[[[week]]]
+    aggregate_interval = 7200  # 2 hours
+    [[[[observations]]]]
+        [[[[[tempdew]]]]]
+        [[[[[outHumidity]]]]]
+        [[[[[barometer]]]]]
++           rounding = 1
+```
+
+And for combined diagrams:
+
+```diff
+[[[[temp_min_max_avg]]]]
+    label = "Temperature Min/Max/Avg"
+    pointSize = 3
+    yScaleOffset = 0.5
++   rounding = 0
+    [[[[[obs]]]]]
+        [[[[[[outTemp_min]]]]]]
+            observation = "outTemp"
+            aggregate_type = "min"
+            color = "#0198E1"
+        [[[[[[outTemp_average]]]]]]
+            observation = "outTemp"
+            aggregate_type = "avg"
+            color = "#666666"
+        [[[[[[outTemp_max]]]]]]
+            observation = "outTemp"
+            aggregate_type = "max"
+            color = "#8B0000"
+```
+
 ## Yesterday page
 
 The skin contains an optional Yesterdays page, which can be enabled by un-commenting the `[[[yesterday]]]` section in the skin.conf under `[CheetahGenerator][[ToDate]]`:
@@ -244,8 +474,7 @@ Your weewx.conf file could look like something like this:
     enable = True
     lang = en
     [[[Extras]]]
-        radar_img = https://my-personalized-radar-image
-        radar_url = https://my-personalized-radar-url
+        radar_html = '<a href="https://www.dwd.de/DE/leistungen/radarbild_film/radarbild_film.html"><img src="https://www.dwd.de/DWD/wetter/radar/radfilm_sac_akt.gif" alt="Radar" loading="lazy" /></a>'
     [[[DisplayOptions]]]
         layout = 'classic'
         [[[[diagrams]]]]

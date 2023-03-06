@@ -105,6 +105,29 @@ Eine Beispielkonfiguration in der skin.conf mit allen möglichen Optionen:
             carbon_icons = 0
 ```
 
+Beispielhafte weewx.conf:
+
+```
+[DeutscherWetterdienst]
+    path='/home/weewx/skins/weewx-wdc/dwd'
+    [[warning]]
+        icons='./dwd/warn_icons'
+        states='Sachsen'
+        [[[counties]]]
+              'Kreis Bautzen - Tiefland'='BTL'
+              'Kreis Bautzen - Bergland'='BBL'
+        [[[cities]]]
+              'Stadt Dresden'='DD'
+    [[forecast]]
+        icon_set=dwd
+        icons='./dwd/icons'
+        orientation=h,v
+        show_obs_symbols = True # optional
+        show_obs_description = False # optional
+        show_placemark = True # optional
+
+```
+
 ### wget-dwd
 
 Lädt eine Vorhersage in Textform für ein konfiguriertes Bundesland herunter. Dazu Bodenluftdruckkarten und eine Karte mit Wetterwarnungen.
