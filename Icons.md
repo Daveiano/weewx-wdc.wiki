@@ -28,6 +28,7 @@ The skin includes icons for the most used observation types:
 | snow, snowRate| snow.svg | ![snow.svg](https://raw.githubusercontent.com/Daveiano/weewx-wdc/41e3a1a2e7ed76b4029928e31104241fba16f74b/skins/weewx-wdc/includes/icons/snow.svg) |
 | hail, hailRate| hail.svg | ![hail.svg](https://raw.githubusercontent.com/Daveiano/weewx-wdc/3100e26d3ece392ef29584cfb05d426aa91cae99/skins/weewx-wdc/includes/icons/hail.svg) |
 | leafTemp1, leafTemp2, leafWet1, leafWet2| leaf.svg | ![leaf.svg](https://raw.githubusercontent.com/Daveiano/weewx-wdc/3100e26d3ece392ef29584cfb05d426aa91cae99/skins/weewx-wdc/includes/icons/leaf.svg) |
+| no2, pm1_0, pm2_5, pm10_0| mask.svg | ![mask.svg](https://raw.githubusercontent.com/Daveiano/weewx-wdc/25cd5caf4d9516540acbc0bd3970ec99911ec016/skins/weewx-wdc/includes/icons/mask.svg) |
 | rxCheckPercent or any observation with "signal"| signal.svg | ![signal.svg](https://raw.githubusercontent.com/Daveiano/weewx-wdc/3100e26d3ece392ef29584cfb05d426aa91cae99/skins/weewx-wdc/includes/icons/signal.svg) |
 | Any observation with "Voltage"| voltage.svg | ![voltage.svg](https://raw.githubusercontent.com/Daveiano/weewx-wdc/41e3a1a2e7ed76b4029928e31104241fba16f74b/skins/weewx-wdc/includes/icons/voltage.svg) |
 | Any observation with "batterystatus" or "batteryvoltage"| battery.svg | ![battery.svg](https://raw.githubusercontent.com/Daveiano/weewx-wdc/41e3a1a2e7ed76b4029928e31104241fba16f74b/skins/weewx-wdc/includes/icons/battery.svg) |
