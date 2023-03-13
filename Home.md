@@ -14,6 +14,18 @@ For a complete list of all changes see the [changelog](https://github.com/Daveia
 
 ## FAQ
 
+**Q:** The Pages are white, only the header and the sidebar are visible but look strange.
+
+**A:** Most likely your weewx web root is not at the root of your webserver, so eg. you are accessing your report via  something like `http://host/weewx`. In this case you need to set your `base_path` in the skin.conf accordingly:
+
+`base_path = /weewx/`
+
+Without, your reports will look like this:
+
+![224643020-04e6b2e3-7127-4bd6-b6e6-d10ab2240edf](https://user-images.githubusercontent.com/3184897/224839870-a94a665f-9bf7-4ec0-a4e4-17450c266d2b.png)
+
+---
+
 **Q: "WeeWX uptime" and "Server uptime" are showing as `$station.uptime.long_form` and `$station.os_uptime.long_form`**
 
 **A:** You are using a WeeWX version prior to V4.10. There are two options: Update WeeWX to the latest version or change `$station.uptime.long_form` and `$station.os_uptime.long_form` to `$station.uptime` and `$station.os_uptime` in [includes/footer.inc](https://github.com/Daveiano/weewx-wdc/blob/3.x/skins/weewx-wdc/includes/footer.inc#L10). For more information please have a look at the [WeeWX Upgrade guide](http://www.weewx.com/docs/upgrading.htm#Breaking_changes_for_skins_that_use_delta_times).
