@@ -28,6 +28,8 @@ radar_html = '<img src="your_radar_img" alt="Radar" loading="lazy" />'
 
 **Important:** When using iFrame codes, you need to specify a width and a height for the iFrame, use `100%` as with and something between 400px and 500px as height, eg: `<iframe width="100%" height="450px" src="https://embed.windy.com/embed2.html?lat=41.935&lon=-85.430..." />`.
 
+**Important:** For configuring webcams or more iFrames, see https://github.com/Daveiano/weewx-wdc/wiki/Webcams-and-Externals-Page
+
 ## DisplayOptions
 
 `layout` Switch between `classic` or `alternative`. See [Screenshots](https://github.com/Daveiano/weewx-wdc#screenshots) for comparison. [weewx-hbt.de](https://weewx-hbt.de) uses the alternative layout. The classic layout can be seen here: https://weewx-hbt.de/classic
