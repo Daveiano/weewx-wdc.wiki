@@ -13,6 +13,21 @@ To enable this on the website, modify the skin.conf secti0on to your brokers dat
 
 For `topic`, you should choose the topic where your loop data get published to, defaults to `weather/loop`.
 
+For weewx-mqtt, Iam using this configuration override:
+
+```
+[[MQTT]]
+    server_url = mqtt://...
+    topic = weather
+    unit_system = METRIC
+    binding = loop
+    [[[inputs]]]
+        [[[[windSpeed]]]]
+            format = %.0f
+        [[[[windGust]]]]
+            format = %.0f
+```
+
 <figure style="width:100%; display: block;">
 <img src="https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-mqtt.png" alt="MQTT" style="width:50%">
 </figure>
