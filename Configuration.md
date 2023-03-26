@@ -30,6 +30,8 @@ radar_html = '<img src="your_radar_img" alt="Radar" loading="lazy" />'
 
 **Important:** For configuring webcams or more iFrames, see https://github.com/Daveiano/weewx-wdc/wiki/Webcams-and-Externals-Page
 
+`forecast_radar_heading` Defaults to "Forecast & Recent radar", the section heading on the front page.
+
 `forecast_radar_equal_width` When set to True, the Forecast tile and the radar/externals tile will have the same width. Default is forecast = 2/3 and radar tile = 1/3 width.
 
 ## DisplayOptions
