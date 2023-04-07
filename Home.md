@@ -6,7 +6,7 @@ Feel free to open a new [issue](https://github.com/Daveiano/weewx-wdc/issues) or
 
 Please have a look at the readme for [Installation](https://github.com/Daveiano/weewx-wdc#installation) and [Update](https://github.com/Daveiano/weewx-wdc#updating-the-skin) instructions.
 
-For a complete list of all changes see the [changelog](https://github.com/Daveiano/weewx-wdc/blob/2.x/changelog.md)
+For a complete list of all changes see the [changelog](https://github.com/Daveiano/weewx-wdc/blob/3.x/changelog.md)
 
 ## Links
 
