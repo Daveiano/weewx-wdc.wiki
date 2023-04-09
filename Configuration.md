@@ -4,7 +4,7 @@ For more info, please see [Custom data bindings](https://github.com/Daveiano/wee
 
 ## Extras
 
-`base_path` Set the base path for your weewx-wdc installation. If the skin is deployed to the root of your webserver, you do not need to change this. If you are hosting the skin in eg: `www.your-domain.com/weewx/wdc-skin/`, the `basePath` should be set to `/weewx/wdc-skin/`.
+`base_path` Set the base path for your weewx-wdc installation. If the skin is deployed to the root of your webserver, you do not need to change this. If you are hosting the skin in eg: `www.your-domain.com/weewx/wdc-skin/`, the `base_path` should be set to `/weewx/wdc-skin/`.
 
 `refresh_interval` If activated the Fontpage (index.html) will be automatically be refreshed in the browser every 300 seconds. Also see https://en.wikipedia.org/wiki/Meta_refresh
 
