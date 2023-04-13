@@ -1,8 +1,8 @@
-The skin can show obsverations from other bindings than the default `wx_binding`. To show these observations in the stat tiles or tables, you need to define them in `[ObservationBindings]`. If you only want to show diagrams with a custom data_binding, you can specify this directly.
+The skin can show observations from other bindings than the default `wx_binding`. To show these observations in the stat tiles or tables, you need to define them in `[ObservationBindings]`. If you only want to show diagrams with a custom data_binding, you can specify this directly.
 
 ## ObservationBindings
 
-In this section you can define observations from `data_bindings` other than the default `wx_binding`. For example if you are running a second weewx installation and you want to show the `outTemp` from that second source, one could define:
+In this section, you can define observations from `data_bindings` other than the default `wx_binding`. For example, if you are running a second weewx installation and you want to show the `outTemp` from that second source, one could define:
 
 ```
 [ObservationBindings]
@@ -11,7 +11,7 @@ In this section you can define observations from `data_bindings` other than the 
         observation = outTemp
 ```
 
-With the second source defined like this in weewx.conf:
+The second source should be defined like this in weewx.conf:
 
 ```
 [DataBindings]
@@ -27,7 +27,7 @@ With the second source defined like this in weewx.conf:
         database_type = SQLite
 ```
 
-You can the use the new defined observation `test_station_temp_2` everywhere like:
+You can then use the newly defined observation `test_station_temp_2` everywhere like:
 
 ```
 [DisplayOptions]
@@ -62,7 +62,7 @@ You can the use the new defined observation `test_station_temp_2` everywhere lik
                 ...
 ```
 
-## Define section wise for diagrams
+## Define section-wise for diagrams
 
 If you only want to use custom `data_bindings` for diagrams, you can specify them directly.
 
