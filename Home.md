@@ -40,12 +40,6 @@ For more info about this, see here https://github.com/Daveiano/weewx-wdc/issues/
 
 ---
 
-**Q: The labels of the combined diagrams "Temperature / Dewpoint" or "Windchill / Heatindex" are not translated.**
-
-**A:** The labels of combined diagrams are set static in the skin.conf. If you want these to be translated, you need to update the skin.conf, see https://github.com/Daveiano/weewx-wdc/wiki/Configuration#combined-diagrams.
-
----
-
 **Q: Iam using pressure with inHg units and the diagram looks like a straight line**
 
 **A:** You need to change the default `yScaleOffset` for the pressure (observations pressure, barometer, altimeter) in the skin.conf. Something like `0.1` should be a good value for that:

@@ -294,8 +294,6 @@ For a combined diagram of Temperature and Dew point:
 
 `# 2` Label of the diagram.
 
-**Important** The label is static, it gets not translated automatically. If you want it to be translated, do it manually.
-
 `# 3` Any additional diagram config available (see [[[`diagrams`]]](#diagrams)).
 
 `# 4` Under the key `obs` specify the observations to combine (The keys here are random and only used internally).
