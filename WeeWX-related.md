@@ -8,12 +8,12 @@ The example will change the unit of `rain` from cm to mm.
 [StdReport]
     ....
     [[WdcReport]]
-            skin = weewx-wdc
-            enable = true
-	    unit_system = metric
-            [[[Units]]]
-                [[[[Groups]]]]
-                    group_rain = mm 
+        skin = weewx-wdc
+        enable = true
+	unit_system = metric
+        [[[Units]]]
+            [[[[Groups]]]]
+                group_rain = mm 
 ```
 
 Other widespread changes are (from https://github.com/weewx/weewx/blob/master/weewx.conf#L258):
