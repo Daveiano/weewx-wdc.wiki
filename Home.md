@@ -24,6 +24,8 @@ Without, your reports will look like this:
 
 ![224643020-04e6b2e3-7127-4bd6-b6e6-d10ab2240edf](https://user-images.githubusercontent.com/3184897/224839870-a94a665f-9bf7-4ec0-a4e4-17450c266d2b.png)
 
+More info [here](https://github.com/Daveiano/weewx-wdc/wiki/WeeWX-related#setting-html_root-and-basepath).
+
 ---
 
 **Q: "WeeWX uptime" and "Server uptime" are showing as `$station.uptime.long_form` and `$station.os_uptime.long_form`**
