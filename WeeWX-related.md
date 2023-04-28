@@ -30,7 +30,7 @@ group_temperature  = degree_C           # Options are 'degree_C', 'degree_F', or
 
 In order to change the label of an observation, lets say `outTemp` to `My Outside Temp 1`, you need to make some adjustments to yout weewx.conf.
 
-The relevant section of the skin.conf file is this Config:
+The relevant section of the weewx.conf file is this Config:
 
 ```
 [StdReport]
@@ -46,9 +46,24 @@ The relevant section of the skin.conf file is this Config:
 
 ```
 
-Just add an entry like this to `Generic`: `outTemp = My Outside Temp 1`.
+Just add an entry like this to `[[[[Generic]]]]`:
 
-**Attention:** This will only work if you do not have a value for `lang` in your `[[WdcReport]]` configuration. If you have something like `lang = de`, WeeWX will use the labels from the skins translation files. To override this, copy the `[[[Labels]]]` config directly to your `[[WdcReport]]` configuration, liek this:
+```
+[StdReport]
+    ...
+    [[Defaults]]
+        lang = en
+        ...
+        [[[Labels]]]
+            # Users frequently change the labels for these observation types
+            [[[[Generic]]]]
+                # inHumidity     = Inside Humidity
+                # inTemp         = Inside Temperature
+                outTemp = My Outside Temp 1
+
+```
+
+**Attention:** This will only work if you do not have a value for `lang` in your `[[WdcReport]]` configuration. If you have something like `lang = de`, WeeWX will use the labels from the skins translation files. To override this, copy the `[[[Labels]]]` config directly to your `[[WdcReport]]` configuration, like this:
 
 ```
 [[WdcReport]]
