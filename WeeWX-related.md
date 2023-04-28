@@ -10,10 +10,10 @@ The example will change the unit of `rain` from cm to mm.
     [[WdcReport]]
         skin = weewx-wdc
         enable = true
-	unit_system = metric
+	    unit_system = metric
         [[[Units]]]
             [[[[Groups]]]]
-                group_rain = mm 
+                group_rain = mm
 ```
 
 Other widespread changes are (from https://github.com/weewx/weewx/blob/master/weewx.conf#L258):
@@ -26,9 +26,44 @@ group_rainrate     = mm_per_hour        # Options are 'inch_per_hour', 'cm_per_h
 group_temperature  = degree_C           # Options are 'degree_C', 'degree_F', or 'degree_K'
 ```
 
+## Changing the label of an observation for the whole skin
+
+In order to change the label of an observation, lets say `outTemp` to `My Outside Temp 1`, you need to make some adjustments to yout weewx.conf.
+
+The relevant section of the skin.conf file is this Config:
+
+```
+[StdReport]
+    ...
+    [[Defaults]]
+        lang = en
+        ...
+        [[[Labels]]]
+            # Users frequently change the labels for these observation types
+            [[[[Generic]]]]
+                # inHumidity     = Inside Humidity
+                # inTemp         = Inside Temperature
+
+```
+
+Just add an entry like this to `Generic`: `outTemp = My Outside Temp 1`.
+
+**Attention:** This will only work if you do not have a value for `lang` in your `[[WdcReport]]` configuration. If you have something like `lang = de`, WeeWX will use the labels from the skins translation files. To override this, copy the `[[[Labels]]]` config directly to your `[[WdcReport]]` configuration, liek this:
+
+```
+[[WdcReport]]
+    skin = weewx-wdc
+    enable = true
+    lang = de
+    [[[Labels]]]
+        [[[[Generic]]]]
+            outTemp = My Outside Temp 1
+
+```
+
 ## Setting `HTML_ROOT` and `basePath`
 
-The `HTML_ROOT` setting in weewx.conf sets the path for the generated files and images (where the files should be generated on the machine). The default is `/var/www/html/weewx/`. You can override the setting for the wdc skin by setting  the following: 
+The `HTML_ROOT` setting in weewx.conf sets the path for the generated files and images (where the files should be generated on the machine). The default is `/var/www/html/weewx/`. You can override the setting for the wdc skin by setting  the following:
 
 ```
 [StdReport]
@@ -40,7 +75,7 @@ The `HTML_ROOT` setting in weewx.conf sets the path for the generated files and 
 
 This will generate all files to `/var/www/html/weewx/wdc`.
 
-The `basePath` setting is only relevant if you are accessing the wdc skin in a subdirectory of your web-server. 
+The `basePath` setting is only relevant if you are accessing the wdc skin in a subdirectory of your web-server.
 
 - if you are accessing the skin via https://your-web.server/ there is nothing to change for the `basePath`.
 - if you are accessing the skin via https://your-web.server/wdc, you need to set `basePath = /wdc/`
