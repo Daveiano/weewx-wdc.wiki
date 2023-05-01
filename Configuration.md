@@ -105,6 +105,8 @@ Default configuration:
             observation = "outTemp"
 ```
 
+For more info of `sensor_stat_tile_observations`, `sensor_diagram_observations`, `sensor_table_observations`, `sensor_battery_status` and `sensor_diagram_period` see https://github.com/Daveiano/weewx-wdc/wiki/Sensor-Status-Page
+
 ### `ENABLE_D3_DIAGRAMS`
 
 Feature Flag, when set to `True` the line and bar charts will be rendered with an own implementation I wrote with [D3.js](https://d3js.org/), which enables combined charts of different types, e.g. combined line and bar charts or combining observations of different (up to 2) units. This was added with the release of v3.0.0 and will be the default in a later version of the skin (which removes the dependencies on nivo/line and nivo/bar).
