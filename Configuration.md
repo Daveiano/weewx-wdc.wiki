@@ -49,10 +49,8 @@ Simply comment this out or leave it empty to hide the tables on all pages:
 `stat_tiles_show_min`, `stat_tiles_show_max` and `stat_tiles_show_sum`
 Changes the aggregation type (min/max/sum) of the stat tile main values and the display of min/max or sum values (eg. for the `outTemp` on the "Current Page": if there are 15°C outside (min value for that day is 12.6°C, max is 20,8°C), the main value will be 15°C and the displayed min value will be 12.6°C, the max value will be 20,8°C).
 
-<figure>
-<img src="https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-94-wiki-screnshot.png" alt="Stat tiles settings" style="width:50%">
-<figcaption align = "left"><b>Main values: 20,9°C outTemp, 0,00cm rain, 0,00cm/h rainRate. outTemp shows the min and max values. Rain shows the total value and rainRate shows only the max value.</b></figcaption>
-</figure>
+<img src="https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-stat-tiles-new.png" alt="Stat tiles settings" style="width:50%">
+<b>Main values: 3,3mm rain (totals), -3,9°C dewPoint, -0,8°C windChill. dewPoint and windChill shows the min and max values. Rain shows the total value and is combined with rainRate (current and max).</b>
 
 The "Current Page" always shows the current not-aggregated value for the main value, while all other pages (week, month, year, etc.) will show the value with the aggragate type specified via `stat_tiles_show_max` or `stat_tiles_show_sum`. If an observation does not appear in `stat_tiles_show_max` or `stat_tiles_show_sum`, the aggragtion type `avg` will be used.
 `stat_tiles_show_min` - For all observations that are listed here, the tile will show the min value (daily, weekly, monthly, etc.)
