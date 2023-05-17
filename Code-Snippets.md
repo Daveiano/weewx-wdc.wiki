@@ -26,6 +26,33 @@ Then, add this to the template where you want the chart to be rendered.
  </div>
 ```
 
+This assumes, that you add the chart to a context page, eg. index.html, week.html, month.html, year.html, etc. This way the TimeSpan will be set automatically. If you want to set the TimeSpan manually, you can do so setting the following:
+
+```
+<div class="bx--row">
+    #attr $context = 'custom'
+    #set global $context_start_ts = 1672537657
+    #set global $context_end_ts = 1675129657
+    #set global $diagram_classes_custom = "bx--col"
+
+    #set global $comb_obs = "my_custom_chart"
+    #set global $combined_diagram = $DisplayOptions.get("diagrams", {}).get("combined_observations", {}).get('my_custom_chart', {})
+    #set global $diagram_index = 9999
+    #include "includes/combined-diagram-tile.inc"
+</div>
+```
+
+`#attr $context = 'custom'` Set a custom context
+
+`#set global $context_start_ts` Set a custom start time, needs to be a timestamp.
+
+`#set global $context_end_ts` Set a custom end time, needs to be a timestamp.
+
+You can use https://www.epochconverter.com/ to get the timestamp of a specfic date.
+
+`#set global $diagram_classes_custom = "bx--col"` Per default the diagrams are rendered in a 3 column layout. If you want to change this, you can set the classes here. For example, if you want to render the diagram over the whole page, just use `"bx--col"`.
+
+
 ## Basic Layouts
 
 ### 1 Column Layout
