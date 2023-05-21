@@ -38,21 +38,21 @@ radar_html = '<img src="your_radar_img" alt="Radar" loading="lazy" />'
 
 `layout` Switch between `classic` or `alternative`. See [Screenshots](https://github.com/Daveiano/weewx-wdc#screenshots) for comparison. [weewx-hbt.de](https://weewx-hbt.de) uses the alternative layout. The classic layout can be seen here: https://weewx-hbt.de/classic
 
+`date_time_locale` Date/Time localization for charts. Available locales are: de-DE, en-US, en-GB, it-IT. If not set, the value from weewx.conf (reports section) will be used. If lang = en, then en-US will be used (sorry GB!).
+
 `climatological_days` E.g. Rain days (days with precipitation) or Summer days (Temp > 25°C). Leave empty to disable. When activated a rain days calendar chart and an average temperature calendar chart are shown alongside. Screenshots for [Climatological days](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#climatological-days) and [Average temperature calendar chart](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#avg-temperature-calendar).
 
 `table_tile_observations` Defines which observations should be shown in the [data table component](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#table-tile) at the end of the page.
 Simply comment this out or leave it empty to hide the tables on all pages:
 `#table_tile_observations = outTemp, outHumidity, barometer, ...`
 
-`stat_tile_observations` Define which observations should be shown in the [stat tiles](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#stat-tiles) (at the top of each page of the alternative layout, the classic layout uses a [table](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#conditions-table-classic-layout) instead of tiles). If you enable `windDir` or `windGustDir`, these will not be added as separate tiles (or rows in the classic layout), but be shown along with the corresponding `windSpeed` and `windGust`.
+`stat_tile_observations` Define which observations should be shown in the [stat tiles](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#stat-tiles) (at the top of each page of the alternative layout, the classic layout uses a [table](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#conditions-table-classic-layout) instead of tiles). If you enable `windDir` or `windGustDir`, these will not be added as separate tiles (or rows in the classic layout), but be shown along with the corresponding `windSpeed` and `windGust`. Also the `rainRate` will be shown inside the `rain` tile.
 
 `stat_tiles_show_min`, `stat_tiles_show_max` and `stat_tiles_show_sum`
 Changes the aggregation type (min/max/sum) of the stat tile main values and the display of min/max or sum values (eg. for the `outTemp` on the "Current Page": if there are 15°C outside (min value for that day is 12.6°C, max is 20,8°C), the main value will be 15°C and the displayed min value will be 12.6°C, the max value will be 20,8°C).
 
-<figure>
-<img src="https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-94-wiki-screnshot.png" alt="Stat tiles settings" style="width:50%">
-<figcaption align = "left"><b>Main values: 20,9°C outTemp, 0,00cm rain, 0,00cm/h rainRate. outTemp shows the min and max values. Rain shows the total value and rainRate shows only the max value.</b></figcaption>
-</figure>
+<img src="https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-stat-tiles-new.png" alt="Stat tiles settings" style="width:50%">
+<b>Main values: 3,3mm rain (totals), -3,9°C dewPoint, -0,8°C windChill. dewPoint and windChill shows the min and max values. Rain shows the total value and is combined with rainRate (current and max).</b>
 
 The "Current Page" always shows the current not-aggregated value for the main value, while all other pages (week, month, year, etc.) will show the value with the aggragate type specified via `stat_tiles_show_max` or `stat_tiles_show_sum`. If an observation does not appear in `stat_tiles_show_max` or `stat_tiles_show_sum`, the aggragtion type `avg` will be used.
 `stat_tiles_show_min` - For all observations that are listed here, the tile will show the min value (daily, weekly, monthly, etc.)
@@ -105,13 +105,7 @@ Default configuration:
             observation = "outTemp"
 ```
 
-### `ENABLE_D3_DIAGRAMS`
-
-Feature Flag, when set to `True` the line and bar charts will be rendered with an own implementation I wrote with [D3.js](https://d3js.org/), which enables combined charts of different types, e.g. combined line and bar charts or combining observations of different (up to 2) units. This was added with the release of v3.0.0 and will be the default in a later version of the skin (which removes the dependencies on nivo/line and nivo/bar).
-
-The new charts support all configurations from the previous implementation, so you should be able to use the same features (and even more) when the Feature Flag is set to `True`.
-
-Please feel free to enable the new charts, experiment with it and give feedback (you can use GH-117)! Once considered stable, the feature flag will disappear and the new charts will be added as the default in a future release.
+For more info of `sensor_stat_tile_observations`, `sensor_diagram_observations`, `sensor_table_observations`, `sensor_battery_status` and `sensor_diagram_period` see https://github.com/Daveiano/weewx-wdc/wiki/Sensor-Status-Page
 
 ### `[[tables]]`
 
@@ -170,6 +164,8 @@ For general behaviour changes, use the options under `[[line]]` and `[[bar]]`:
 
 `color`: Set the color of the bars/line (line and bar).
 
+`color_dark`: Set the color of the bars/line for dark mode (line and bar). **Attention:** If there is no explicitly set color for dark mode, the skin will first try to use the `color` configured for the observation and check if it has enough contrast on the dark background. If not, it will lighten up the color until it has enough contrast.
+
 `type` Line or bar.
 
 `aggregate_type` Aggregate data over a time period, aggregation types are eg. `avg`, `sum` or `max`, see https://www.weewx.com/docs/customizing.htm#Individual_line_options
@@ -186,6 +182,8 @@ the data minus the `yScaleOffset`. The maximum value will be the highest value p
 
 **Note:** When setting `yScaleMin` or `yScaleMax`, the `yScaleOffset` will be ignored. The skin sets reasonable defaults for this, e.g. the `yScaleMin` is per default set to `0` for UV or wind speed, since there are no values
 below `0`:
+
+`bottom_date_time_format` and `tooltip_date_time_format` See [Configuring date and time formats](#configuring-date-and-time-formats).
 
 ```
 ...
@@ -294,8 +292,6 @@ For a combined diagram of Temperature and Dew point:
 
 `# 2` Label of the diagram.
 
-**Important** The label is static, it gets not translated automatically. If you want it to be translated, do it manually.
-
 `# 3` Any additional diagram config available (see [[[`diagrams`]]](#diagrams)).
 
 `# 4` Under the key `obs` specify the observations to combine (The keys here are random and only used internally).
@@ -333,6 +329,34 @@ The default marker config is the following:
 ```
 
 Where `markerValue` sets the value (in the configured unit of the observation) and `markerColor` sets the color of the marker. You can optionally specify `markerLabel`. If no label is specified the fallback will be "value + unit" (e.g. `0 °C`).
+
+If you want to show a marker on a multi-unit chart, you need to specify the marker under the given observation:
+
+```
+[[[[tempBarometer]]]]
+    label = 'Temperature / Barometer'
+    [[[[[obs]]]]]
+        [[[[[[temp]]]]]]
+            markerValue = 0
+            markerColor = "#00BFFF"
+            observation = "outTemp"
+        [[[[[[barometer]]]]]]
+            observation = "barometer"
+            color = "#5F9EA0"
+            markerValue = 1040
+            markerColor = "black"
+```
+
+#### Configuring date and time formats
+
+Each chart accepts a `bottom_date_time_format` and a `tooltip_date_time_format` option. The `bottom_date_time_format` is used to format the date/time on the x axis of the chart, the `tooltip_date_time_format` is used to format the date/time in the tooltip when hovering over the chart.
+
+Per default these settings are predefined per conext. E.g. the day charts use `%H:%M` for the bottom axis and `%x %X` for the tooltip. The alltime charts use `%m/%y` for the bottom axis and `%m/%y` for the tooltip.
+
+The display of the date/time depends on the language/locale your are using. If you are using the default `lang = en` setting, the date/time will be displayed in the US format. If you are using `lang = de`, the date/time will be displayed in the German format. See [`date_time_locale`](#displayoptions) for more info.
+
+The [d3-time-format](https://github.com/d3/d3-time-format) package is used for formatting the date/time. You can find the documentation here: https://d3-wiki.readthedocs.io/zh_CN/master/Time-Formatting/.
+Also see https://www.weewx.com/docs/customizing.htm#Units_TimeFormats
 
 ## Customizing units
 
