@@ -52,6 +52,23 @@ For weewx-mqtt, Iam using this configuration override:
 
 Once connected, you should see this success message.
 
+## Requirements
+
+`append_units_label` must be the default value `TRUE`. If you set this to `FALSE`, it won't work (https://github.com/weewx/weewx/wiki/mqtt#options). 
+
+### Units
+
+MQTT needs to publish the records with the same unit, you configure for the skin. E.g. if you are using `mm` instead of `cm` for rain, you need to also tell weewx-mqtt to publish the rain values in `mm`:
+
+```
+[StdRESTful]
+    [[MQTT]]
+        ...
+        [[[inputs]]]
+            [[[[rain]]]]
+                units = mm
+```
+
 ## Useful resources
 
 - https://github.com/weewx/weewx/wiki/mqtt
