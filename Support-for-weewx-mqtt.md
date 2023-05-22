@@ -58,7 +58,7 @@ Once connected, you should see this success message.
 
 ### Units
 
-MQTT needs to publish the records with the same unit, you configure for the skin. E.g. if you are using `mm` instead of `cm` for rain, you need to also tell weewx-mqtt to publish the rain values in `mm`:
+MQTT needs to publish the records with the same unit, you configure for the skin. E.g. if you are using `mm` instead of `cm` for rain or rainRate, you need to also tell weewx-mqtt to publish the rain values in `mm`:
 
 ```
 [StdRESTful]
@@ -67,6 +67,8 @@ MQTT needs to publish the records with the same unit, you configure for the skin
         [[[inputs]]]
             [[[[dayRain]]]]
                 units = mm
+            [[[[rainRate]]]]
+                units = mm_per_hour
 ```
 
 ## Useful resources
