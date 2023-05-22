@@ -65,7 +65,7 @@ MQTT needs to publish the records with the same unit, you configure for the skin
     [[MQTT]]
         ...
         [[[inputs]]]
-            [[[[rain]]]]
+            [[[[dayRain]]]]
                 units = mm
 ```
 
