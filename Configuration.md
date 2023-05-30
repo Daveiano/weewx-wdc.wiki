@@ -42,6 +42,23 @@ radar_html = '<img src="your_radar_img" alt="Radar" loading="lazy" />'
 
 `climatological_days` E.g. Rain days (days with precipitation) or Summer days (Temp > 25°C). Leave empty to disable. When activated a rain days calendar chart and an average temperature calendar chart are shown alongside. Screenshots for [Climatological days](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#climatological-days) and [Average temperature calendar chart](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#avg-temperature-calendar).
 
+Possible values are:
+
+- `rainDays`: `rain` > 0 cm
+- `summerDays`: `outTemp`.max >= 25°C
+- `hotDays`: `outTemp`.max >= 30°C
+- `desertDays`: `outTemp`.max >= 35°C
+- `tropicalNights`: `outTemp`.min >= 20°C
+- `stormDays`: `windGust`.max >= 62 km/h
+- `iceDays`: `outTemp`.max < 0°C
+- `frostDays`: `outTemp`.min < 0°C
+
+`show_last_rain` Show the last rain date on the statistics page (in the Rain days panel).
+
+`show_most_days_with_rain` Show the most days with rain on the statistics page and Yearly archive pages (in the Rain days panel).
+
+`show_most_days_without_rain` Show the most days without rain on the statistics page and Yearly archive pages (in the Rain days panel).
+
 `table_tile_observations` Defines which observations should be shown in the [data table component](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#table-tile) at the end of the page.
 Simply comment this out or leave it empty to hide the tables on all pages:
 `#table_tile_observations = outTemp, outHumidity, barometer, ...`
