@@ -1,5 +1,7 @@
 The skin provides a pre-configured page to show data from the [weewx-cmon](https://github.com/matthewwall/weewx-cmon) extension.
 
+Iam using the fork available at https://github.com/bellrichm/weewx-cmon becuase it includes a fix for getting the CPU temperature on Raspberry Pi.
+
 For getting the correct units on the observations please add this to `user/extensions.py` (if you dont know where to find this file, see here: https://weewx.com/docs/usersguide.htm#Where_to_find_things, its in the **User directory**):
 
 ```
@@ -11,13 +13,13 @@ weewx.units.obs_group_dict['sunshineDur'] = 'group_deltatime'
 weewx.units.obs_group_dict['rainDur'] = 'group_deltatime'
 weewx.units.obs_group_dict['temp'] = 'group_temperature'
 
-weewx.units.obs_group_dict['cpu_user'] = 'group_deltatime'
-weewx.units.obs_group_dict['cpu_nice'] = 'group_deltatime'
-weewx.units.obs_group_dict['cpu_system'] = 'group_deltatime'
-weewx.units.obs_group_dict['cpu_idle'] = 'group_deltatime'
-weewx.units.obs_group_dict['cpu_iowait'] = 'group_deltatime'
-weewx.units.obs_group_dict['cpu_irq'] = 'group_deltatime'
-weewx.units.obs_group_dict['cpu_softirq'] = 'group_deltatime'
+weewx.units.obs_group_dict['cpu_user'] = 'group_percent'
+weewx.units.obs_group_dict['cpu_nice'] = 'group_percent'
+weewx.units.obs_group_dict['cpu_system'] = 'group_percent'
+weewx.units.obs_group_dict['cpu_idle'] = 'group_percent'
+weewx.units.obs_group_dict['cpu_iowait'] = 'group_percent'
+weewx.units.obs_group_dict['cpu_irq'] = 'group_percent'
+weewx.units.obs_group_dict['cpu_softirq'] = 'group_percent'
 
 weewx.units.obs_group_dict['mem_total'] = 'group_data'
 weewx.units.obs_group_dict['mem_used'] = 'group_data'
@@ -179,7 +181,7 @@ A combined diagram with all `loadX` observations could look like this:
 ```
 [[[[cmon_load]]]]
     data_binding = cmon_binding
-    label="CMON Load"
+    label="Load"
     yScaleOffset = 0.025
     yScaleMin = 0
     curve = linear
@@ -288,6 +290,14 @@ Network:
             color = "#5E1914"
             color_dark = "#5E1914"
 ```
+
+Use the new combined diagrams:
+
+`computer_monitor_diagram_observations = cpu_temp, cmon_cpu, cmon_load, cmon_mem, cmon_proc, cmon_net`
+
+Results in something like that:
+
+![Example diagrams](https://public-images-social.s3.eu-west-1.amazonaws.com/cmon-diagrams.png)
 
 Roundings:
 
