@@ -1,0 +1,91 @@
+In version 3.3.0, a new feature was introduced: Gauge charts. They can be shown on the current, week, month and year pages.
+
+**The gauge charts are in a experimental state, please feel free to give feedback or report any issue you may encounter!**
+
+## Configuration
+
+Gauges are configured in the `[DisplayOptions][[Gauges]]` section of the `skin.conf` file.
+
+`gauges_display` - Only used with the alternative layout. Possible values are `before` and `after`. If set to `before`, the gauges will be shown before the state-tiles. If set to `after`, the gauges will be shown after the state-tiles. Default is `before`.
+
+`gauges_size` Possible otions are `small`, `medium` and `large`. Default is `medium`.
+
+### Options
+
+Each gauge has several options available:
+
+`tick_number` - The number of ticks to show on the gauge. Default is 7.
+
+`arc` - The arc of the gauge. Default is 1.0. Values are from 0.1 (very small section) to 2.0 (full circle).
+
+For `windDir`, the `arc` option could be 2.0, which would render a full-circle-chart.
+
+```ini
+[[[[windDir]]]]
+    arc = 2
+    min = 0
+    max = 360
+```
+
+would result in a gauge like that:
+
+<figure style="width:100%; display: block;">
+<img src="https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-gauges-2.png" alt="winDir Gauge">
+</figure>
+
+`offset` - The scale offset. Default is 20. Example `outTemp`: the min observed `outTemp` was 3.7°C, the max observed `outTemp` was 12.2°C. The scale would be from -16.3°C (3.7 - 20) to 32.2°C (12.2 + 20).
+
+`min` - If you do not want use a variable offset value for the scale, you can set a static minimum value for the scale here.
+
+`max` - Same as min, but for the upper boundig of the gauge.
+
+### Enabling gauges
+
+Gauges a re available for the index, week, month and year pages. To enable them, you need to add the observations you want to show, under the appropiate key, like:
+
+```ini
+[[Gauges]]
+    [[day]]
+        [[[[outTemp]]]]
+            min = -20
+            max = 40
+        [[[[barometer]]]]
+            offset = 3
+        [[[[windSpeed]]]]
+            min = 0
+        [[[[windDir]]]]
+            arc = 2
+            min = 0
+            max = 360
+    [[week]]
+        [[[[outTemp]]]]
+    [[month]]
+        [[[[outTemp]]]]
+    [[year]]
+        [[[[outTemp]]]]
+```
+
+This would show a gauge for `outTemp` on the week, month and year pages, and a gauge for `outTemp`, `barometer`, `windSpeed` and `windDir` on the day page.
+
+<figure style="width:100%; display: block;">
+<img src="https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-gauges-1.png" alt="Four Gauges">
+</figure>
+
+Additionaly, you can configure the time span for calculating the min and max observed value on the gauge (only available for the day page, on the other pages the full time span of the context, e.g. week or month will be used). A setting like this:
+
+```ini
+[[Gauges]]
+    [[day]]
+        aggregate_interval = 21600 # 6 hours
+```
+
+would calculate the min and max observed value for the gauge based on the last 6 hours (21600 seconds).
+
+## Limitations / Known Bugs
+
+As written at the beginning, gauges are in a very early state. There are a few limitiations and known bugs:
+
+- Gauge charts are only working with observations that use an aggregation of average. For "sum observations", like rain or windRun, they will show the average value of the observation, not the sum.
+- Gauge charts are not yet working on the statistics page.
+
+If you want to get theses things addressed, please feel free to create a discussion or issue on GitHub to draw my attention on it.

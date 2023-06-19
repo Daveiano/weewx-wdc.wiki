@@ -124,6 +124,10 @@ Default configuration:
 
 For more info of `sensor_stat_tile_observations`, `sensor_diagram_observations`, `sensor_table_observations`, `sensor_battery_status` and `sensor_diagram_period` see https://github.com/Daveiano/weewx-wdc/wiki/Sensor-Status-Page
 
+For more info on the `computer_monitor` settings see https://github.com/Daveiano/weewx-wdc/wiki/Support-for-weewx-cmon.
+
+For more info on the `gauges` settings see https://github.com/Daveiano/weewx-wdc/wiki/Gauges.
+
 ### `[[tables]]`
 
 Define the `aggragate_interval` for the data tables for every context, eg. day or month.
