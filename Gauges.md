@@ -14,6 +14,33 @@ Gauges are configured in the `[DisplayOptions][[Gauges]]` section of the `skin.c
 
 Each gauge has several options available:
 
+`mode` - One of `invert` or `normal`. Normal will show the color schema between the current min and the max values. Invert will show the color schema across the whole gauge and will darken out values outside of the current min/max range. Default is `normal`.
+
+<table>
+    <thead>
+        <tr>
+            <th>`normal`</th>
+            <th>`invert`</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td valign="top">
+
+![Screenshot](https://public-images-social.s3.eu-west-1.amazonaws.com/gauges-normal.png)</td>
+
+<td valign="top">
+
+![Screenshot](https://public-images-social.s3.eu-west-1.amazonaws.com/gauges-invert.png)</td>
+
+</tr>
+</tbody>
+</table>
+
+`color_schema` - The color schema to use. Any of https://github.com/d3/d3-scale-chromatic, e.g. `interpolateRdBu`, `interpolateSpectral`, `interpolateBlues` or `interpolateInferno`.
+
+`invert_color_schema` - If set to `True`, the color schema will be inverted. So for for `interpolateRdBu`, which would be normally from red to blue, it would be from blue to red.
+
 `tick_number` - The number of ticks to show on the gauge. Default is 7.
 
 `arc` - The arc of the gauge. Default is 1.0. Values are from 0.1 (very small section) to 2.0 (full circle).
@@ -41,7 +68,7 @@ would result in a gauge like that:
 
 ### Enabling gauges
 
-Gauges a re available for the index, week, month and year pages. To enable them, you need to add the observations you want to show, under the appropiate key, like:
+Gauges are available for the index, week, month and year pages. To enable them, you need to add the observations you want to show, under the appropiate key, like:
 
 ```ini
 [[Gauges]]
