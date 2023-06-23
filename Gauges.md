@@ -1,4 +1,4 @@
-In version 3.3.0, a new feature was introduced: Gauge charts. They can be shown on the current, week, month and year pages.
+In version 3.3.0, a new feature was introduced: Gauge charts. They can be shown on the current, week, month and year pages.Gauges will be updated if MQTT is enabled.
 
 **The gauge charts are in a experimental state, please feel free to give feedback or report any issue you may encounter!**
 

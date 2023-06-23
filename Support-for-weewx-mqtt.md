@@ -1,4 +1,4 @@
-The skin supports live updates for the stat tiles of the alternative layout and the table of the classic layout on the front page. This is done via MQTT, a machine to machine protocoal used by your WeeWX installation to send LOOP data to a broker (eg. Mosquitto). The website will connect to that Message Broker (via a protocal called WebSockets) and will wait for new messages (LOOP data) to arrive.
+The skin supports live updates for the gauge charts, stat tiles of the alternative layout and the table of the classic layout on the front page. This is done via MQTT, a machine to machine protocoal used by your WeeWX installation to send LOOP data to a broker (eg. Mosquitto). The website will connect to that Message Broker (via a protocal called WebSockets) and will wait for new messages (LOOP data) to arrive.
 
 To enable this on the website, modify the `[[WdcReport]]` section of the weewx.conf or the `[[mqtt]]` section of the skin.conf to match your brokers data:
 
