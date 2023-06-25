@@ -98,16 +98,6 @@ This would show a gauge for `outTemp` on the week, month and year pages, and a g
 <img src="https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-gauges-1.png" alt="Four Gauges">
 </figure>
 
-Additionaly, you can configure the time span for calculating the min and max observed value on the gauge (only available for the day page, on the other pages the full time span of the context, e.g. week or month will be used). A setting like this:
-
-```ini
-[[Gauges]]
-    [[day]]
-        aggregate_interval = 21600 # 6 hours
-```
-
-would calculate the min and max observed value for the gauge based on the last 6 hours (21600 seconds).
-
 ## Limitations / Known Bugs
 
 As written at the beginning, gauges are in a very early state. There are a few limitiations and known bugs:
