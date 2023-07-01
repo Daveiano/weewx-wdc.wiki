@@ -1,3 +1,110 @@
+## Combined diagrams
+
+### Using [weewx-xcumulative](https://github.com/gjr80/weewx-xcumulative)
+
+Add a combined diagram of Total rain and cumulative rain for different time spans:
+
+Day:
+
+```ini
+[[diagrams]]
+    ...
+    [[[combined_observations]]]
+        [[[[rain_cum_sum]]]]
+            label = 'Rain Total / Cumulative'
+            yScaleMin = 0
+            [[[[[obs]]]]]
+                [[[[[[rain_sum]]]]]]
+                    observation = "rain"
+                    aggregate_type = sum
+                    aggregate_interval = 7200 # 2 hours
+                [[[[[[rain_cum]]]]]]
+                    observation = "rain"
+                    color = "#ffc000"
+                    type = line
+                    aggregate_type = cumulative
+                    aggregate_interval = 7200 # 2 hours
+                    reset = midnight
+                    curve = linear
+
+```
+
+Month:
+
+```ini
+[[diagrams]]
+    ...
+    [[[combined_observations]]]
+        [[[[rain_cum_sum]]]]
+            label = 'Rain Total / Cumulative'
+            yScaleMin = 0
+            [[[[[obs]]]]]
+                [[[[[[rain_sum]]]]]]
+                    observation = "rain"
+                    aggregate_type = sum
+                    aggregate_interval = 172800 # 2 days
+                [[[[[[rain_cum]]]]]]
+                    observation = "rain"
+                    color = "#ffc000"
+                    type = line
+                    aggregate_type = cumulative
+                    aggregate_interval = 86400 # 1 day
+                    reset = month
+                    curve = linear
+```
+
+![https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-rain-cum-month.png](https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-rain-cum-month.png)
+
+Year:
+
+```ini
+[[diagrams]]
+    ...
+    [[[combined_observations]]]
+        [[[[rain_cum_sum]]]]
+            label = 'Rain Total / Cumulative'
+            yScaleMin = 0
+            bottom_date_time_format = "%b"
+            [[[[[obs]]]]]
+                [[[[[[rain_sum]]]]]]
+                    observation = "rain"
+                    aggregate_type = sum
+                    aggregate_interval = month # 18 days
+                [[[[[[rain_cum]]]]]]
+                    observation = "rain"
+                    color = "#ffc000"
+                    type = line
+                    aggregate_type = cumulative
+                    aggregate_interval = 345600 # 4 days
+                    reset = year
+                    curve = linear
+```
+
+![https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-rain-cum-year.png](https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-rain-cum-year.png)
+
+Statistics:
+
+```ini
+[[diagrams]]
+    ...
+    [[[combined_observations]]]
+        [[[[rain_cum_sum]]]]
+            label = 'Rain Total / Cumulative'
+            yScaleMin = 0
+            [[[[[obs]]]]]
+                [[[[[[rain_sum]]]]]]
+                    observation = "rain"
+                    aggregate_type = sum
+                    aggregate_interval = month
+                [[[[[[rain_cum]]]]]]
+                    observation = "rain"
+                    color = "#ffc000"
+                    type = line
+                    aggregate_type = cumulative
+                    reset = year
+                    curve = linear
+```
+
 ## Adding a combined custom chart manually to a template.
 
 First, add the configuration to skin.conf, under the `combined_observations` key:
