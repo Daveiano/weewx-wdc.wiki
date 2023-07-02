@@ -66,6 +66,18 @@ would result in a gauge like that:
 
 `max` - Same as min, but for the upper boundig of the gauge.
 
+### windDir
+
+Some notes to the `windDir` gauge: If you have `diagram_tile_winddir_ordinal` set to `True` in skin.conf, the windDir gauge will use ordinate names (N,S,W,E,...) for the labels and values. It's best to combine this with `arc = 2` to get a full circle chart and a `tick_number` of 9:
+
+```ini
+[[[[windDir]]]]
+    arc = 2
+    min = 0
+    max = 360
+    tick_number = 9
+```
+
 ### Enabling gauges
 
 Gauges are available for the index, week, month and year pages. To enable them, you need to add the observations you want to show, under the appropiate key, like:
