@@ -1,6 +1,6 @@
 The skin provides a pre-configured page to show data from the [weewx-cmon](https://github.com/matthewwall/weewx-cmon) extension.
 
-Iam using the fork available at https://github.com/bellrichm/weewx-cmon becuase it includes a fix for getting the CPU temperature on Raspberry Pi.
+I am using the fork available at https://github.com/bellrichm/weewx-cmon because it includes a fix for getting the CPU temperature on the Raspberry Pi.
 
 For getting the correct units on the observations please add this to `user/extensions.py` (if you dont know where to find this file, see here: https://weewx.com/docs/usersguide.htm#Where_to_find_things, its in the **User directory**):
 
@@ -77,7 +77,45 @@ weewx.units.obs_group_dict['ups_voltage'] = 'group_voltage'
 weewx.units.obs_group_dict['ups_time'] = 'group_deltatime'
 ```
 
-Please see here for a description for most of the observations: https://www.ibm.com/docs/en/storage-scale/5.1.0?topic=metrics-linux
+## Availabe observations
+
+Please see these links for a description for most of the observations:
+- https://www.ibm.com/docs/en/storage-scale/5.1.0?topic=metrics-linux
+
+On a Linux machine the following observations are available:
+
+### Memory
+
+File `/proc/meminfo` is used to get the memory information (see https://www.thegeekdiary.com/understanding-proc-meminfo-file-analyzing-memory-utilization-in-linux/):
+
+- `mem_total` - Total memory in kB
+- `mem_free` - Free memory in kB
+- `mem_used` - Used memory in kB
+- `swap_total` - Total swap in kB
+- `swap_free` - Free swap in kB
+- `swap_used` - Used swap in kB
+
+### CPU
+
+File `/proc/stat` is used to get the CPU information (see https://www.thegeekdiary.com/understanding-proc-stat-file-in-linux/ or https://support.checkpoint.com/results/sk/sk65143):
+
+- `cpu_user` - Time spent with normal processing in user mode
+- `cpu_nice` - Time spent with niced processes in user mode
+- `cpu_system` - Time spent with normal processing in kernel mode
+- `cpu_idle` - Time spent in idle task
+- `cpu_iowait` - Time waiting for I/O to complete
+- `cpu_irq` - Servicing interrupts
+- `cpu_softirq` - Servicing softirqs
+
+## Load and processes
+
+File `/proc/loadavg` is used to get the load information (see https://stackoverflow.com/questions/11987495/what-do-the-numbers-in-proc-loadavg-mean-on-linux or https://www.brendangregg.com/blog/2017-08-08/linux-load-averages.html):
+
+- `load1` - Load average for the last minute
+- `load5` - Load average for the last 5 minutes
+- `load15` - Load average for the last 15 minutes
+- `proc_active` - Number of active processes
+- `proc_total` - Number of total processes
 
 ## Example skin.conf configs
 
