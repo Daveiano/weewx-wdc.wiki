@@ -269,12 +269,12 @@ Memory diagram:
     [[[[[obs]]]]]
         [[[[[[mem_used]]]]]]
             observation = "mem_used"
-            color = "#708238"
-            color_dark = "#708238"
-        [[[[[[mem_free]]]]]]
-            observation = "mem_free"
             color = "#E89611"
             color_dark = "#E89611"
+        [[[[[[mem_free]]]]]]
+            observation = "mem_free"
+            color = "#708238"
+            color_dark = "#708238"
         [[[[[[mem_total]]]]]]
             observation = "mem_total"
             color = "#7C0A02"
