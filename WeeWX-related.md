@@ -92,7 +92,7 @@ This will generate all files to `/var/www/html/weewx/wdc`.
 
 The `basePath` setting is only relevant if you are accessing the wdc skin in a subdirectory of your web-server.
 
-- if you are accessing the skin via https://your-web.server/ there is nothing to change for the `basePath`.
-- if you are accessing the skin via https://your-web.server/wdc, you need to set `basePath = /wdc/`
+- if you are accessing the skin via https://your-web.server/ there is nothing to change for the `base_path`.
+- if you are accessing the skin via https://your-web.server/wdc, you need to set `base_path = /wdc/`
 
-More on `basePath` see here: https://github.com/Daveiano/weewx-wdc/wiki/Configuration#extras
+More on `base_path` see here: https://github.com/Daveiano/weewx-wdc/wiki/Configuration#extras
