@@ -27,5 +27,5 @@ The following configurations are available:
 
 `sensor_diagram_period` - The time period (day, week, month or year) to use for the diagrams/table (the stat tiles always show the current value).
 
-You can also add combined diagrams to the page by defiing them in `[[diagrams]][[[combined_observations]]]`, see https://github.com/Daveiano/weewx-wdc/wiki/Configuration#combined-diagrams.
+You can also add combined diagrams to the page by defining them in `[[diagrams]][[[combined_observations]]]`, see https://github.com/Daveiano/weewx-wdc/wiki/Configuration#combined-diagrams.
 
