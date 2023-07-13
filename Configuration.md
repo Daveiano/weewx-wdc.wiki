@@ -536,4 +536,4 @@ Your weewx.conf file could look like something like this:
 ...
 ```
 
-This way, you won't lose customizations between updates, because of configurations in the weewx.conf file will override configurations from the skin.conf. You can read more about this in the weewx user guide https://www.weewx.com/docs/customizing.htm#Processing_order
+This way, you won't lose customizations between updates, because of configurations in the weewx.conf file will override configurations from the skin.conf. You can read more about this in the weewx user guide https://www.weewx.com/docs/latest/customizing.htm#Processing_order
