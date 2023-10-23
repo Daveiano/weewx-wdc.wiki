@@ -30,6 +30,10 @@ Starts a nginx docker container to serve the generated files.
 
 `docker run -it --rm -d -p 8080:80 --name web -v /var/www/html/weewx:/usr/share/nginx/html nginx`
 
-### Ideas for further development
+### Build files (short version)
 
-- Add Temperature, Rain pages like in WDC
+```
+cd weewx-wdc
+yarn install
+yarn run build
+```
