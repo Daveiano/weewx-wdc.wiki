@@ -6,6 +6,9 @@ For more info, please see [Custom data bindings](https://github.com/Daveiano/wee
 
 `base_path` Set the base path for your weewx-wdc installation. If the skin is deployed to the root of your webserver, you do not need to change this. If you are hosting the skin in eg: `www.your-domain.com/weewx/wdc-skin/`, the `base_path` should be set to `/weewx/wdc-skin/`. More info [here](https://github.com/Daveiano/weewx-wdc/wiki/WeeWX-related#setting-html_root-and-basepath).
 
+`logo_image` Full URL to your custom Logo, which will be shown on the top left instead of the blue default logo. The logo is displayed as 32px x 32px image, so a square image will work best. E.g. `logo_image = https://www.your-domain.com/images/logo.png`.
+
+
 `refresh_interval` If activated the Fontpage (index.html) will be automatically be refreshed in the browser every 300 seconds. Also see https://en.wikipedia.org/wiki/Meta_refresh
 
 `github_link` Set to `False` to disable.
