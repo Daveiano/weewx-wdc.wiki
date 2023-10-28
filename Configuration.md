@@ -45,6 +45,8 @@ radar_html = '<img src="your_radar_img" alt="Radar" loading="lazy" />'
 
 `climatological_days` E.g. Rain days (days with precipitation) or Summer days (Temp > 25°C). Leave empty to disable. When activated a rain days calendar chart and an average temperature calendar chart are shown alongside. Screenshots for [Climatological days](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#climatological-days) and [Average temperature calendar chart](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#avg-temperature-calendar).
 
+`climatological_days_per_month` Show the climatological days per month on the statistics and year-* pages. [Screenshot](https://github.com/Daveiano/weewx-wdc/issues/196#issuecomment-1783630714)
+
 Possible values are:
 
 - `rainDays`: `rain` > 0 cm
