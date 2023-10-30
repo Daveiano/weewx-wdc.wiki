@@ -12,3 +12,5 @@ German translation file: https://github.com/Daveiano/weewx-wdc/blob/3.x/skins/we
 English translation file: https://github.com/Daveiano/weewx-wdc/blob/3.x/skins/weewx-wdc/lang/en.conf
 
 Italian translation file: https://github.com/Daveiano/weewx-wdc/blob/3.x/skins/weewx-wdc/lang/it.conf
+
+Dutch translation file: https://github.com/Daveiano/weewx-wdc/blob/3.x/skins/weewx-wdc/lang/nl.conf
