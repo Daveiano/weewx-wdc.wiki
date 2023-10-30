@@ -70,6 +70,17 @@ Simply comment this out or leave it empty to hide the tables on all pages:
 
 `stat_tile_observations` Define which observations should be shown in the [stat tiles](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#stat-tiles) (at the top of each page of the alternative layout, the classic layout uses a [table](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#conditions-table-classic-layout) instead of tiles). If you enable `windDir` or `windGustDir`, these will not be added as separate tiles (or rows in the classic layout), but be shown along with the corresponding `windSpeed` and `windGust`. Also the `rainRate` will be shown inside the `rain` tile.
 
+`[[stat_tile_links]]` Optionally you can link tiles to eg. Explanation pages, this means you can make the tiles 'clickable'. For example, if somebody wants to link the `ET` tile to the corresponding wiki page, something like this should work:
+
+```
+[DisplayOptions]
+    ...
+    [[stat_tile_links]]
+        [[[ET]]]
+            link = "https://en.wikipedia.org/wiki/Evapotranspiration"
+            open_new_tab = True
+```
+
 `stat_tiles_show_min`, `stat_tiles_show_max` and `stat_tiles_show_sum`
 Changes the aggregation type (min/max/sum) of the stat tile main values and the display of min/max or sum values (eg. for the `outTemp` on the "Current Page": if there are 15°C outside (min value for that day is 12.6°C, max is 20,8°C), the main value will be 15°C and the displayed min value will be 12.6°C, the max value will be 20,8°C).
 
