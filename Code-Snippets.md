@@ -11,6 +11,7 @@ Add a combined diagram of [GTS](https://github.com/roe-dl/weewx-GTS/tree/master#
     markerValue = 200
     markerColor = "#FF7518"
     yScaleMin = 0
+    pointSize = 3
     [[[[[obs]]]]]
         [[[[[[GTS]]]]]]
             observation = GTS
