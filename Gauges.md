@@ -41,6 +41,8 @@ Each gauge has several options available:
 
 `invert_color_schema` - If set to `True`, the color schema will be inverted. So for for `interpolateRdBu`, which would be normally from red to blue, it would be from blue to red.
 
+`show_min_max` - If set to `1`, the min and max values will be shown on the gauge. Default is `1`.
+
 `tick_number` - The number of ticks to show on the gauge. Default is 7.
 
 `arc` - The arc of the gauge. Default is 1.0. Values are from 0.1 (very small section) to 2.0 (full circle).
@@ -76,6 +78,7 @@ Some notes to the `windDir` gauge: If you have `diagram_tile_winddir_ordinal` se
     min = 0
     max = 360
     tick_number = 9
+    show_min_max = 0
 ```
 
 ### Enabling gauges

@@ -1,5 +1,60 @@
 ## Combined diagrams
 
+### Using [weewx-GTS](https://github.com/roe-dl/weewx-GTS)
+
+Add a combined diagram of [GTS](https://github.com/roe-dl/weewx-GTS/tree/master#gr%C3%BCnlandtemperatursumme), [yearGDD and seasonGDD](https://github.com/roe-dl/weewx-GTS/tree/master#growing-degree-days).
+
+```
+[[[[vegetation]]]]
+    label = "Vegetation"
+    aggregate_type = avg
+    markerValue = 200
+    markerColor = "#FF7518"
+    yScaleMin = 0
+    pointSize = 3
+    [[[[[obs]]]]]
+        [[[[[[GTS]]]]]]
+            observation = GTS
+            aggregate_interval = 86400  # 1 day
+            curve = "linear"
+            color = "#50C878"
+        [[[[[[yearGDD]]]]]]
+            observation = yearGDD
+            curve = "linear"
+            color = "#F88379"
+        [[[[[[seasonGDD]]]]]]
+            observation = seasonGDD
+            curve = "linear"
+            color = "#40B5AD"
+```
+
+This can be used with the `month`, `year` and `alltime` timespans:
+
+```
+[DisplayOptions]
+    ...
+    [[diagrams]]
+        ...
+        [[[month]]]
+            ...
+            [[[[observations]]]]
+                [[[[[vegetation]]]]]
+                ...
+        [[[year]]]
+            ...
+            [[[[observations]]]]
+                [[[[[vegetation]]]]]
+                ...
+        [[[alltime]]]
+            ...
+            [[[[observations]]]]
+                [[[[[vegetation]]]]]
+                ...
+
+```
+
+![https://public-images-social.s3.eu-west-1.amazonaws.com/weewc-wdx-gts.png](https://public-images-social.s3.eu-west-1.amazonaws.com/weewc-wdx-gts.png)!
+
 ### Using [weewx-xcumulative](https://github.com/gjr80/weewx-xcumulative)
 
 Add a combined diagram of Total rain and cumulative rain for different time spans:
