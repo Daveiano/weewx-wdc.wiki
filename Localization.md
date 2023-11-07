@@ -1,4 +1,4 @@
-The skin currently has an English, German and Italian translation, you can change the language in weewx.conf:
+The skin currently has an English, German, Italian and Dutch translation, you can change the language in weewx.conf:
 
 ```
 [[WdcReport]]
