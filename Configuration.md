@@ -37,6 +37,8 @@ radar_html = '<img src="your_radar_img" alt="Radar" loading="lazy" />'
 
 `forecast_radar_equal_width` When set to True, the Forecast tile and the radar/externals tile will have the same width. Default is forecast = 2/3 and radar tile = 1/3 width.
 
+`open_radar_and_externals_modal` When set to True, the radar and externals tile will open a modal window when clicked. Default is False.
+
 ## DisplayOptions
 
 `layout` Switch between `classic` or `alternative`. See [Screenshots](https://github.com/Daveiano/weewx-wdc#screenshots) for comparison. [weewx-hbt.de](https://weewx-hbt.de) uses the alternative layout. The classic layout can be seen here: https://weewx-hbt.de/classic
@@ -78,8 +80,10 @@ Simply comment this out or leave it empty to hide the tables on all pages:
     [[stat_tile_links]]
         [[[ET]]]
             link = "https://en.wikipedia.org/wiki/Evapotranspiration"
-            open_new_tab = True
+            open = new_tab
 ```
+
+Valid options for `open` are `new_tab`, `same_tab` or `modal`. If `modal` is used, the link will open a modal window with the content of the linked page.
 
 `stat_tiles_show_min`, `stat_tiles_show_max` and `stat_tiles_show_sum`
 Changes the aggregation type (min/max/sum) of the stat tile main values and the display of min/max or sum values (eg. for the `outTemp` on the "Current Page": if there are 15°C outside (min value for that day is 12.6°C, max is 20,8°C), the main value will be 15°C and the displayed min value will be 12.6°C, the max value will be 20,8°C).

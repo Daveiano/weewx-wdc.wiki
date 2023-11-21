@@ -19,7 +19,7 @@ For your Webcams (externals) modify the example given in the skin.conf at `[Extr
 
 `#1` An optional description for the Webcams/Externals page, will only be shown on the page.
 
-`#2` The name of the external, only used internal.
+`#2` The name of the external, only used internal by th skin.
 
 `#3` The source of the external, this can be a raw HTML string (`<image>`, `<video>`, `<iframe>` etc.)
 
