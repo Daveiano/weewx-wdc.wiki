@@ -87,7 +87,7 @@ Gauges are available for the index, week, month and year pages. To enable them, 
 
 ```ini
 [[Gauges]]
-    [[day]]
+    [[[day]]]
         [[[[outTemp]]]]
             min = -20
             max = 40
@@ -99,11 +99,11 @@ Gauges are available for the index, week, month and year pages. To enable them, 
             arc = 2
             min = 0
             max = 360
-    [[week]]
+    [[[week]]]
         [[[[outTemp]]]]
-    [[month]]
+    [[[month]]]
         [[[[outTemp]]]]
-    [[year]]
+    [[[year]]]
         [[[[outTemp]]]]
 ```
 
