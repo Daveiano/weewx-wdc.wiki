@@ -30,6 +30,7 @@ Located in skin.conf, section `[Extras]`:
 | `show_moon=1`     | Show moonrise and moonset?                                                                                                |
 | `show_pop=1`      | Show the probability of precipitation?                                                                                    |
 | `show_precip=1`   | Show the precipitation?                                                                                                  |
+| `show_precip_detail=1`   | Show precipitation details (rain/snow)                                                                                                  |
 
 <figure style="width:100%; display: block;">
 <img src="https://raw.githubusercontent.com/Daveiano/weewx-wdc/3.x/test/e2e-tests/forecast/forecast-front.png" alt="DWD-Icons" style="width:75%">
