@@ -90,7 +90,7 @@ The `HTML_ROOT` setting in weewx.conf sets the path for the generated files and 
 
 This will generate all files to `/var/www/html/weewx/wdc`.
 
-The `base_path ` setting is only relevant if you are accessing the wdc skin in a subdirectory of your web-server.
+The `base_path` setting in `weewx-wdc/skin.conf` is only relevant if you are accessing the wdc skin in a subdirectory of your web-server.
 
 - if you are accessing the skin via https://your-web.server/ there is nothing to change for the `base_path`.
 - if you are accessing the skin via https://your-web.server/wdc, you need to set `base_path = /wdc/`
