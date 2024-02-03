@@ -215,6 +215,13 @@ For general behaviour changes, use the options under `[[line]]` and `[[bar]]`:
 
 `curve` Curve interpolation. One of basis, cardinal, catmullRom, linear, monotoneX, monotoneY, natural, step, stepAfter, stepBefore (line diagram)
 
+`legendPosition` One of "top right", "top left", "bottom right", "bottom left", "top" or "bottom". Default is "top right". "Top" and "bottom" will show the legend outside of the chart.
+
+From left to right: "top", "bottom" and "top left" legend position:
+<figure style="width:50%; display: block;">
+<img src="https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-legends.png" alt="Legends" style="width:70%">
+</figure>
+
 `yScaleMin`, `yScaleMax` and `yScaleOffset` Configure the y axis:
 - `yScaleMin = 0` Set a 'static' minimum value of 0 for the y axis
 - `yScaleMax = 100` Set a 'static' maximum value of 100 for the y axis
