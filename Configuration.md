@@ -43,6 +43,8 @@ radar_html = '<img src="your_radar_img" alt="Radar" loading="lazy" />'
 
 `layout` Switch between `classic` or `alternative`. See [Screenshots](https://github.com/Daveiano/weewx-wdc#screenshots) for comparison. [weewx-hbt.de](https://weewx-hbt.de) uses the alternative layout. The classic layout can be seen here: https://weewx-hbt.de/classic
 
+`default_theme` One of 'light', 'dark' or 'auto'. If set to 'auto', the skin will use the OS/browser's setting. If the browser is set to dark mode, the skin will use the dark theme, otherwise the light theme. If you want to force the dark mode, set `default_theme` to 'dark'.
+
 `date_time_locale` Date/Time localization for charts. Available locales are: de-DE, en-US, en-GB, it-IT. If not set, the value from weewx.conf (reports section) will be used. If lang = en, then en-US will be used (sorry GB!).
 
 `climatological_days` E.g. Rain days (days with precipitation) or Summer days (Temp > 25°C). Leave empty to disable. When activated a rain days calendar chart and an average temperature calendar chart are shown alongside. Screenshots for [Climatological days](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#climatological-days) and [Average temperature calendar chart](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#avg-temperature-calendar).
