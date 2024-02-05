@@ -150,11 +150,41 @@ For more info on the `computer_monitor` settings see https://github.com/Daveiano
 
 For more info on the `gauges` settings see https://github.com/Daveiano/weewx-wdc/wiki/Gauges.
 
+### `[[stat_tables]]`
+
+Optionally, the skin can show "Per-Month Statistic tables" on the Statistics page. To show, for example tables for `outTemp` and `rain`, you can configure the following:
+
+```ini
+[[stat_tables]]
+    [[[tables_outtemp]]]
+        observation = "outTemp"                 # 1
+        label = "Temperature Stat Table"        # 2
+        aggregate_types = "min", "avg", "max"   # 3
+    [[[tables_rain]]]
+        observation = "rain"
+        label = "Rain Stat Table"
+        aggregate_types = "sum", "avg"
+```
+
+`# 1` Observation key, eg. `outTemp` or `rain`.
+
+`# 2` Label of the tab on top of the statistics.html page for accessing the tables.
+
+`# 3` Aggregate types to show. Each aggregate type will be shown in a separate table.
+
+This will produce these `outTemp` tables:
+
+[![outTemp stat tables](https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-stat-tables-outtemp.png)](https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-stat-tables-outtemp.png)
+
+And these `rain` tables:
+
+[![rain stat tables](https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-stat-tables-rain.png)](https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-stat-tables-rain.png)
+
 ### `[[tables]]`
 
 Define the `aggragate_interval` for the data tables for every context, eg. day or month.
 
-```
+```ini
 [[tables]]
     [[[day]]]
         aggregate_interval = 3600  # 1 hour
@@ -176,7 +206,7 @@ The diagram definition in the skin.conf includes definitions for combined diagra
 
 For general behaviour changes, use the options under `[[line]]` and `[[bar]]`:
 
-```
+```ini
 [[[line]]]
     lineWidth = 2
     pointSize = 5
@@ -235,7 +265,7 @@ below `0`:
 
 `bottom_date_time_format` and `tooltip_date_time_format` See [Configuring date and time formats](#configuring-date-and-time-formats).
 
-```
+```ini
 ...
 [[[windSpeed]]]
     yScaleMin = 0
@@ -250,7 +280,7 @@ However, you can change everything in the skin.conf. **And you probably need to*
 
 You can configure every diagram under the given observation key to define defaults like:
 
-```
+```ini
 [[diagrams]]
     ...
     [[[barometer]]]
@@ -297,7 +327,7 @@ max > 1920px <br/>
 
 Under the `[[[day]]]`, `[[[week]]]`, `[[[month]]]`, `[[[year]]]` and `[[[alttime]]]` keys, one can set a custom `aggregate_interval` or any other possible option, see [[[`diagrams`]]](#diagrams). For the whole context, eg. for all diagrams on the week.html page:
 
-```
+```ini
 [[[week]]]
     color = red
     aggregate_interval = 7200  # 2 hours
@@ -305,7 +335,7 @@ Under the `[[[day]]]`, `[[[week]]]`, `[[[month]]]`, `[[[year]]]` and `[[[alttime
 
 You can optionally set custom options for any observation, like:
 
-```
+```ini
 [[[month]]]
     aggregate_interval = 21600  # 6 hours
     [[[[ET]]]]
@@ -323,7 +353,7 @@ Combined diagrams (like Temperature and Dew point or Windchill and Heat index) n
 
 For a combined diagram of Temperature and Dew point:
 
-```
+```ini
 [[[tempdew]]]                           # 1
     label = 'Temperature / Dewpoint'    # 2
     pointSize = 3                       # 3
@@ -362,7 +392,7 @@ Per default, the combined diagrams `temp_min_max_avg`, `tempdew`, `windchill_hea
 
 The default marker config is the following:
 
-```
+```diff
 [[[[temp_min_max_avg]]]]
     label = "Temperature Min/Max/Avg"
     pointSize = 3
@@ -382,7 +412,7 @@ Where `markerValue` sets the value (in the configured unit of the observation) a
 
 If you want to show a marker on a multi-unit chart, you need to specify the marker under the given observation:
 
-```
+``````ini
 [[[[tempBarometer]]]]
     label = 'Temperature / Barometer'
     [[[[[obs]]]]]
@@ -432,7 +462,7 @@ You can configure observations to use another unit (of the same `unit_group` as 
 
 You can also configure the unit for combined diagrams (also for single observations under the `obs` key):
 
-```
+```ini
 [[[[temp_min_max_avg]]]]
     label = "Temperature Min/Max/Avg"
     pointSize = 3
@@ -459,7 +489,7 @@ You can also configure the unit for combined diagrams (also for single observati
 
 Optionally, the rounding can be configured for the diagarams and for the tables. The main configuration is available in `DisplayOptions > Rounding`. Diagram-specific settings are available in `DisplayOptions > diagrams > Rounding`, table-specific settings in `DisplayOptions > tables > Rounding`.
 
-```
+```ini
 [DisplayOptions]
     ...
     [[Rounding]]
@@ -523,7 +553,7 @@ And for combined diagrams:
 
 The skin contains an optional Yesterdays page, which can be enabled by un-commenting the `[[[yesterday]]]` section in the skin.conf under `[CheetahGenerator][[ToDate]]`:
 
-```
+```ini
 ...
 [CheetahGenerator]
 ...
@@ -549,7 +579,7 @@ If you made changes to the skin.conf you will lose these changes on every update
 
 Your weewx.conf file could look like something like this:
 
-```
+```ini
 ...
 [[WdcReport]]
     skin = weewx-wdc
