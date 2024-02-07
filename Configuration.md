@@ -118,6 +118,8 @@ When changing the colours, you can also use rgb() values or just something like 
 `windRose_show_beaufort` When set to False, the scale of the windrose will be in your configured windspeed units (mph, km/h or m/s) instead
 of showing the Beaufort values. E.g. if you are using metric units, "6–11 km/h" will be shown instead of "Beaufort 2".
 
+`windRose_legend_show_units` When set to False, the windrose legend will not show the units (km/h, m/s, mph) next to the values. Only used if `windRose_show_beaufort = False`.
+
 `climatogram_enable_stats` and `climatogram_enable_year_stats = True` Enable a combined chart which shows the rain (as bar chart) along the average temperature (as line chart) in one chart. The climatogram will be shown on the statistcs page (`climatogram_enable_stats`) and the yearly archive pages (`climatogram_enable_year_stats`).You can configure the chart as you like, use `climatogram_year` and `climatogram_stats` under the `combined_observations` key to configure the charts.
 
 Default configuration:
