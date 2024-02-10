@@ -100,6 +100,12 @@ The "Current Page" always shows the current not-aggregated value for the main va
 `show_min_max_time_day` ,`show_min_max_time_yesterday`, `show_min_max_time_week` and `show_min_max_time_month`
 By default, the date/time when the min and max values where reached are only shown on the year and statistics pages. Set any of these to `True` to show the date/time also on the other pages (will be shown in the stat tiles (alternative layout) or in the conditions table (classic layout)).
 
+`outTemp_stat_tile_color` = Set to `True` to color the outTemp stat tile (alternative layout) based ob the current temperature.
+
+`outTemp_stat_tile_color_transparency` Defaults to `0.35`, which works best for both: light and dark theme. Tweak if necessary.
+
+`outTemp_stat_tile_color_min` and `outTemp_stat_tile_color_max` Defaults to `-20` and `40`. Change this to move the color range.
+
 `stat_tile_winddir_ordinal` Show ordinals (S, E, SE, etc.) instead of degrees on the wind direction stat tile (alternative layout) and the [conditions table](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#conditions-table-classic-layout) (classic layout).
 
 `diagram_tile_winddir_ordinal` Show ordinals legend in wind direction diagram.
