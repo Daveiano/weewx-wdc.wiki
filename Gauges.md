@@ -68,6 +68,8 @@ would result in a gauge like that:
 
 `max` - Same as min, but for the upper boundig of the gauge.
 
+`hide_tick_unit` - If set to `1`, the tick legend will be hidden. Default is `False`.
+
 ### windDir
 
 Some notes to the `windDir` gauge: If you have `diagram_tile_winddir_ordinal` set to `True` in skin.conf, the windDir gauge will use ordinate names (N,S,W,E,...) for the labels and values. It's best to combine this with `arc = 2` to get a full circle chart and a `tick_number` of 9:

@@ -37,9 +37,13 @@ radar_html = '<img src="your_radar_img" alt="Radar" loading="lazy" />'
 
 `forecast_radar_equal_width` When set to True, the Forecast tile and the radar/externals tile will have the same width. Default is forecast = 2/3 and radar tile = 1/3 width.
 
+`open_radar_and_externals_modal` When set to True, the radar and externals tile will open a modal window when clicked. Default is False.
+
 ## DisplayOptions
 
 `layout` Switch between `classic` or `alternative`. See [Screenshots](https://github.com/Daveiano/weewx-wdc#screenshots) for comparison. [weewx-hbt.de](https://weewx-hbt.de) uses the alternative layout. The classic layout can be seen here: https://weewx-hbt.de/classic
+
+`default_theme` One of 'light', 'dark' or 'auto'. If set to 'auto', the skin will use the OS/browser's setting. If the browser is set to dark mode, the skin will use the dark theme, otherwise the light theme. If you want to force the dark mode, set `default_theme` to 'dark'.
 
 `date_time_locale` Date/Time localization for charts. Available locales are: de-DE, en-US, en-GB, it-IT. If not set, the value from weewx.conf (reports section) will be used. If lang = en, then en-US will be used (sorry GB!).
 
@@ -78,8 +82,10 @@ Simply comment this out or leave it empty to hide the tables on all pages:
     [[stat_tile_links]]
         [[[ET]]]
             link = "https://en.wikipedia.org/wiki/Evapotranspiration"
-            open_new_tab = True
+            open = new_tab
 ```
+
+Valid options for `open` are `new_tab`, `same_tab` or `modal`. If `modal` is used, the link will open a modal window with the content of the linked page.
 
 `stat_tiles_show_min`, `stat_tiles_show_max` and `stat_tiles_show_sum`
 Changes the aggregation type (min/max/sum) of the stat tile main values and the display of min/max or sum values (eg. for the `outTemp` on the "Current Page": if there are 15°C outside (min value for that day is 12.6°C, max is 20,8°C), the main value will be 15°C and the displayed min value will be 12.6°C, the max value will be 20,8°C).
@@ -93,6 +99,12 @@ The "Current Page" always shows the current not-aggregated value for the main va
 
 `show_min_max_time_day` ,`show_min_max_time_yesterday`, `show_min_max_time_week` and `show_min_max_time_month`
 By default, the date/time when the min and max values where reached are only shown on the year and statistics pages. Set any of these to `True` to show the date/time also on the other pages (will be shown in the stat tiles (alternative layout) or in the conditions table (classic layout)).
+
+`outTemp_stat_tile_color` = Set to `True` to color the outTemp stat tile (alternative layout) based ob the current temperature.
+
+`outTemp_stat_tile_color_transparency` Defaults to `0.35`, which works best for both: light and dark theme. Tweak if necessary.
+
+`outTemp_stat_tile_color_min` and `outTemp_stat_tile_color_max` Defaults to `-20` and `40`. Change this to move the color range.
 
 `stat_tile_winddir_ordinal` Show ordinals (S, E, SE, etc.) instead of degrees on the wind direction stat tile (alternative layout) and the [conditions table](https://github.com/Daveiano/weewx-wdc/wiki/Screenshots#conditions-table-classic-layout) (classic layout).
 
@@ -111,6 +123,8 @@ When changing the colours, you can also use rgb() values or just something like 
 
 `windRose_show_beaufort` When set to False, the scale of the windrose will be in your configured windspeed units (mph, km/h or m/s) instead
 of showing the Beaufort values. E.g. if you are using metric units, "6–11 km/h" will be shown instead of "Beaufort 2".
+
+`windRose_legend_show_units` When set to False, the windrose legend will not show the units (km/h, m/s, mph) next to the values. Only used if `windRose_show_beaufort = False`.
 
 `climatogram_enable_stats` and `climatogram_enable_year_stats = True` Enable a combined chart which shows the rain (as bar chart) along the average temperature (as line chart) in one chart. The climatogram will be shown on the statistcs page (`climatogram_enable_stats`) and the yearly archive pages (`climatogram_enable_year_stats`).You can configure the chart as you like, use `climatogram_year` and `climatogram_stats` under the `combined_observations` key to configure the charts.
 
@@ -144,11 +158,41 @@ For more info on the `computer_monitor` settings see https://github.com/Daveiano
 
 For more info on the `gauges` settings see https://github.com/Daveiano/weewx-wdc/wiki/Gauges.
 
+### `[[stat_tables]]`
+
+Optionally, the skin can show "Per-Month Statistic tables" on the Statistics page. To show, for example tables for `outTemp` and `rain`, you can configure the following:
+
+```ini
+[[stat_tables]]
+    [[[tables_outtemp]]]
+        observation = "outTemp"                 # 1
+        label = "Temperature Stat Table"        # 2
+        aggregate_types = "min", "avg", "max"   # 3
+    [[[tables_rain]]]
+        observation = "rain"
+        label = "Rain Stat Table"
+        aggregate_types = "sum", "avg"
+```
+
+`# 1` Observation key, eg. `outTemp` or `rain`.
+
+`# 2` Label of the tab on top of the statistics.html page for accessing the tables.
+
+`# 3` Aggregate types to show. Each aggregate type will be shown in a separate table.
+
+This will produce these `outTemp` tables:
+
+[![outTemp stat tables](https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-stat-tables-outtemp.png)](https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-stat-tables-outtemp.png)
+
+And these `rain` tables:
+
+[![rain stat tables](https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-stat-tables-rain.png)](https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-stat-tables-rain.png)
+
 ### `[[tables]]`
 
 Define the `aggragate_interval` for the data tables for every context, eg. day or month.
 
-```
+```ini
 [[tables]]
     [[[day]]]
         aggregate_interval = 3600  # 1 hour
@@ -170,7 +214,7 @@ The diagram definition in the skin.conf includes definitions for combined diagra
 
 For general behaviour changes, use the options under `[[line]]` and `[[bar]]`:
 
-```
+```ini
 [[[line]]]
     lineWidth = 2
     pointSize = 5
@@ -211,6 +255,13 @@ For general behaviour changes, use the options under `[[line]]` and `[[bar]]`:
 
 `curve` Curve interpolation. One of basis, cardinal, catmullRom, linear, monotoneX, monotoneY, natural, step, stepAfter, stepBefore (line diagram)
 
+`legendPosition` One of "top right", "top left", "bottom right", "bottom left", "top" or "bottom". Default is "top right". "Top" and "bottom" will show the legend outside of the chart.
+
+From left to right: "top", "bottom" and "top left" legend position:
+<figure style="width:50%; display: block;">
+<img src="https://public-images-social.s3.eu-west-1.amazonaws.com/weewx-wdc-legends.png" alt="Legends" style="width:70%">
+</figure>
+
 `yScaleMin`, `yScaleMax` and `yScaleOffset` Configure the y axis:
 - `yScaleMin = 0` Set a 'static' minimum value of 0 for the y axis
 - `yScaleMax = 100` Set a 'static' maximum value of 100 for the y axis
@@ -222,7 +273,7 @@ below `0`:
 
 `bottom_date_time_format` and `tooltip_date_time_format` See [Configuring date and time formats](#configuring-date-and-time-formats).
 
-```
+```ini
 ...
 [[[windSpeed]]]
     yScaleMin = 0
@@ -237,7 +288,7 @@ However, you can change everything in the skin.conf. **And you probably need to*
 
 You can configure every diagram under the given observation key to define defaults like:
 
-```
+```ini
 [[diagrams]]
     ...
     [[[barometer]]]
@@ -284,7 +335,7 @@ max > 1920px <br/>
 
 Under the `[[[day]]]`, `[[[week]]]`, `[[[month]]]`, `[[[year]]]` and `[[[alttime]]]` keys, one can set a custom `aggregate_interval` or any other possible option, see [[[`diagrams`]]](#diagrams). For the whole context, eg. for all diagrams on the week.html page:
 
-```
+```ini
 [[[week]]]
     color = red
     aggregate_interval = 7200  # 2 hours
@@ -292,7 +343,7 @@ Under the `[[[day]]]`, `[[[week]]]`, `[[[month]]]`, `[[[year]]]` and `[[[alttime
 
 You can optionally set custom options for any observation, like:
 
-```
+```ini
 [[[month]]]
     aggregate_interval = 21600  # 6 hours
     [[[[ET]]]]
@@ -310,7 +361,7 @@ Combined diagrams (like Temperature and Dew point or Windchill and Heat index) n
 
 For a combined diagram of Temperature and Dew point:
 
-```
+```ini
 [[[tempdew]]]                           # 1
     label = 'Temperature / Dewpoint'    # 2
     pointSize = 3                       # 3
@@ -349,7 +400,7 @@ Per default, the combined diagrams `temp_min_max_avg`, `tempdew`, `windchill_hea
 
 The default marker config is the following:
 
-```
+```diff
 [[[[temp_min_max_avg]]]]
     label = "Temperature Min/Max/Avg"
     pointSize = 3
@@ -369,7 +420,7 @@ Where `markerValue` sets the value (in the configured unit of the observation) a
 
 If you want to show a marker on a multi-unit chart, you need to specify the marker under the given observation:
 
-```
+``````ini
 [[[[tempBarometer]]]]
     label = 'Temperature / Barometer'
     [[[[[obs]]]]]
@@ -419,7 +470,7 @@ You can configure observations to use another unit (of the same `unit_group` as 
 
 You can also configure the unit for combined diagrams (also for single observations under the `obs` key):
 
-```
+```ini
 [[[[temp_min_max_avg]]]]
     label = "Temperature Min/Max/Avg"
     pointSize = 3
@@ -446,7 +497,7 @@ You can also configure the unit for combined diagrams (also for single observati
 
 Optionally, the rounding can be configured for the diagarams and for the tables. The main configuration is available in `DisplayOptions > Rounding`. Diagram-specific settings are available in `DisplayOptions > diagrams > Rounding`, table-specific settings in `DisplayOptions > tables > Rounding`.
 
-```
+```ini
 [DisplayOptions]
     ...
     [[Rounding]]
@@ -510,7 +561,7 @@ And for combined diagrams:
 
 The skin contains an optional Yesterdays page, which can be enabled by un-commenting the `[[[yesterday]]]` section in the skin.conf under `[CheetahGenerator][[ToDate]]`:
 
-```
+```ini
 ...
 [CheetahGenerator]
 ...
@@ -536,7 +587,7 @@ If you made changes to the skin.conf you will lose these changes on every update
 
 Your weewx.conf file could look like something like this:
 
-```
+```ini
 ...
 [[WdcReport]]
     skin = weewx-wdc
