@@ -24,7 +24,7 @@ The snippets at https://github.com/Daveiano/weewx-wdc/wiki/Code-Snippets#basic-l
 
 A user might want to add custom tiles to the front page and link these tiles to open more content via a modal, this is how you would do it:
 
-1. Decide where you want to display the tiles, for example, if you are using the Alternative layout, you want to show your own custom tiles after the default stat tiles, so you choose to use the template `custom-content-after-stat.inc`.
+1. Decide where you want to display the tiles, for example, if you are using the Alternative layout, you may want to show your custom tiles after the default stat tiles, so you choose to use the template `custom-content-after-stat.inc`.
 2. In your custom template (in this case `custom-content-after-stat.inc`) add the code for your custom tile, eg.
 
 ```
@@ -66,7 +66,9 @@ This line is important:
 
 `<div class="bx--tile stat-tile" id="user-modal-button-01" style="cursor: pointer;">`
 
-The `id` attribute is set to the element which should open the modal on click. Use the naming **modal-button-[id]**. `style="cursor: pointer;"` causes the mouse arrow to show a pointer when hovering over the custom tile.
+The `id` attribute is set to the element which should open the modal on click. Use the naming **modal-button-[id]**. 
+
+`style="cursor: pointer;"` causes the mouse arrow to show a pointer when hovering over the custom tile.
 
 3. Add you modal content to `index.html.tmpl` as follows right before `#include "includes/footer.inc"`:
 
