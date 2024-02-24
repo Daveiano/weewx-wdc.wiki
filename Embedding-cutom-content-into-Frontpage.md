@@ -10,7 +10,7 @@ The snippets at https://github.com/Daveiano/weewx-wdc/wiki/Code-Snippets#basic-l
 - `custom-content-after-stat.inc` - This template is placed after the stat tiles and before the diagram tiles.
 - `custom-content-bottom.inc` - This template is placed at the bottom of the page, below the table.
 
-![Screenshot](https://public-images-social.s3.eu-west-1.amazonaws.com/wdc-custom-content-alternative.png)
+![Screenshot](https://public-images-social.s3.eu-west-1.amazonaws.com/wdc-custom-content-alternative.png?t=1)
 
 ## Classic layout
 
