@@ -5,27 +5,30 @@
 Add a combined diagram of [GTS](https://github.com/roe-dl/weewx-GTS/tree/master#gr%C3%BCnlandtemperatursumme), [yearGDD and seasonGDD](https://github.com/roe-dl/weewx-GTS/tree/master#growing-degree-days).
 
 ```
-[[[[vegetation]]]]
-    label = "Vegetation"
-    aggregate_type = avg
-    markerValue = 200
-    markerColor = "#FF7518"
-    yScaleMin = 0
-    pointSize = 3
-    [[[[[obs]]]]]
-        [[[[[[GTS]]]]]]
-            observation = GTS
-            aggregate_interval = 86400  # 1 day
-            curve = "linear"
-            color = "#50C878"
-        [[[[[[yearGDD]]]]]]
-            observation = yearGDD
-            curve = "linear"
-            color = "#F88379"
-        [[[[[[seasonGDD]]]]]]
-            observation = seasonGDD
-            curve = "linear"
-            color = "#40B5AD"
+[DisplayOptions]
+    [[diagrams]]
+        [[[combined_observations]]]
+            [[[[vegetation]]]]
+                label = "Vegetation"
+                aggregate_type = avg
+                markerValue = 200
+                markerColor = "#FF7518"
+                yScaleMin = 0
+                pointSize = 3
+            [[[[[obs]]]]]
+                [[[[[[GTS]]]]]]
+                    observation = GTS
+                    aggregate_interval = 86400  # 1 day
+                    curve = "linear"
+                    color = "#50C878"
+                [[[[[[yearGDD]]]]]]
+                    observation = yearGDD
+                    curve = "linear"
+                    color = "#F88379"
+                [[[[[[seasonGDD]]]]]]
+                    observation = seasonGDD
+                    curve = "linear"
+                    color = "#40B5AD"
 ```
 
 This can be used with the `month`, `year` and `alltime` timespans:
