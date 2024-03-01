@@ -2,7 +2,7 @@
 
 ### Using [weewx-GTS](https://github.com/roe-dl/weewx-GTS)
 
-Add a combined diagram of [GTS](https://github.com/roe-dl/weewx-GTS/tree/master#gr%C3%BCnlandtemperatursumme), [yearGDD and seasonGDD](https://github.com/roe-dl/weewx-GTS/tree/master#growing-degree-days).
+Add a combined diagram of [GTS](https://github.com/roe-dl/weewx-GTS/tree/master#gr%C3%BCnlandtemperatursumme), [yearGDD and seasonGDD](https://github.com/roe-dl/weewx-GTS/tree/master#growing-degree-days) in `skin.conf`.
 
 ```
 [DisplayOptions]
