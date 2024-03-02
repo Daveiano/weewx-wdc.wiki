@@ -1,3 +1,5 @@
+Complete `skin.conf` reference:
+
 ## ObservationBindings
 
 For more info, please see [Custom data bindings](https://github.com/Daveiano/weewx-wdc/wiki/Custom-data-bindings).
