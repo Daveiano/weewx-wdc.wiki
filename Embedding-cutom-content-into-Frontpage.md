@@ -140,9 +140,10 @@ Here the `id` attribute in `<cds-modal id="user-modal-content-01">` is important
     .querySelectorAll('[id^=user-modal-button]')
     .forEach((button) => {
       button.addEventListener('click', (event) => {
-        const modalContentId = event.target.id.replace('button', 'content');
+        const modalButton = event.target.closest('[id^=user-modal-button]');
+        const modalContentId = modalButton.id.replace('button', 'content');
         document.getElementById(modalContentId).open = true;
-      });
+      }, true);
     });
 </script>
 ```
