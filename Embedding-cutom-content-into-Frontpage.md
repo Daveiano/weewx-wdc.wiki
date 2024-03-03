@@ -80,27 +80,29 @@ The `id` attribute is set to the element which should open the modal on click. U
     <cds-modal-heading>Modal Title</cds-modal-heading>
   </cds-modal-header>
   <cds-modal-body>
-    <div class="bx--row">
-      <div class="bx--col">
-        <!-- Main row -->
-        <div class="bx--row">
-          <div class="bx--col">
-            <p class="label">$yesterday.dateTime.format("%a, %d. %B %Y")</p>
+    <div class="bx--tile stat-tile" style="padding:0; margin: 0;">
+      <div class="bx--row">
+        <div class="bx--col">
+          <!-- Main row -->
+          <div class="bx--row">
+            <div class="bx--col">
+              <p class="label">$yesterday.dateTime.format("%a, %d. %B %Y")</p>
+            </div>
           </div>
-        </div>
-        <!-- /Main row -->
+          <!-- /Main row -->
 
-        <div class="bx--row">
-          <div class="bx--col">
-            <p class="value">$obs.label.windSpeed</p>
-            <div class="bx--row">
-              <div class="bx--col value-max">
-                <p class="stat-label">$gettext("Max month")</p>
-                #if $yesterday.wind.vecdir.raw != None and $yesterday.windSpeed.max.raw != 0
-                  <p class="stat-value"><span class="value" style="display: inline;">$yesterday.windSpeed.max | $yesterday.wind.vecdir.ordinal_compass | $yesterday.wind.vecdir</span></p>
+          <div class="bx--row">
+            <div class="bx--col">
+              <p class="value">$obs.label.windSpeed</p>
+              <div class="bx--row">
+                <div class="bx--col value-max">
+                  <p class="stat-label">$gettext("Max month")</p>
+                  #if $yesterday.wind.vecdir.raw != None and $yesterday.windSpeed.max.raw != 0
+                    <p class="stat-value"><span class="value" style="display: inline;">$yesterday.windSpeed.max | $yesterday.wind.vecdir.ordinal_compass | $yesterday.wind.vecdir</span></p>
                   #else
-                  <p class="stat-value"><span class="value" style="display: inline;">$yesterday.windSpeed.max</span></p>
-                #end if
+                    <p class="stat-value"><span class="value" style="display: inline;">$yesterday.windSpeed.max</span></p>
+                  #end if
+                </div>
               </div>
             </div>
           </div>
