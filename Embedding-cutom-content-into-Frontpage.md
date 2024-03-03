@@ -27,7 +27,7 @@ A user might want to add custom tiles to the front page and link these tiles to 
 1. Decide where you want to display the tiles, for example, if you are using the Alternative layout, you may want to show your custom tiles after the default stat tiles, so you choose to use the template `custom-content-after-stat.inc`.
 2. In your custom template (in this case `custom-content-after-stat.inc`) add the code for your custom tile, eg.
 
-```
+```html
 #errorCatcher Echo
 #encoding UTF-8
 
@@ -72,7 +72,7 @@ The `id` attribute is set to the element which should open the modal on click. U
 
 3. Add you modal content to `index.html.tmpl` as follows right before `#include "includes/footer.inc"`:
 
-```
+```html
 <cds-modal id="user-modal-content-01">
   <cds-modal-header>
     <cds-modal-close-button></cds-modal-close-button>
@@ -117,7 +117,7 @@ Here the `id` attribute in `<cds-modal id="user-modal-content-01">` is important
 
 **Tip** For more clarity you can also save your custom modals content into a separate template and just call the template:
 
-```
+```html
 <cds-modal id="user-modal-content-01">
   <cds-modal-header>
     <cds-modal-close-button></cds-modal-close-button>
