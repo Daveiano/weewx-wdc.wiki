@@ -10,7 +10,7 @@ The example will change the unit of `rain` from cm to mm.
     [[WdcReport]]
         skin = weewx-wdc
         enable = true
-	    unit_system = metric
+	unit_system = metric
         [[[Units]]]
             [[[[Groups]]]]
                 group_rain = mm
