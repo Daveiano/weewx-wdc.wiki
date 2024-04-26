@@ -45,3 +45,4 @@ If you want to test out a change from a commit or a updated file from the mainta
 You need to change the files inside the WeeWX `SKIN_ROOT` directory. For a `pip` installation this would be in `~/weewx-data/skins/weewx-wdc`, for other installation types please see https://weewx.com/docs/5.0/usersguide/where/#location-of-weewx-components.
 
 After you updated or copied the files over, you need to wait for the next report run or start one manually.
+If you are dealing with .css or .js files make sure to clear your browser cache before testing or use an incognito tab!
