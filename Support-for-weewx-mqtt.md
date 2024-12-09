@@ -13,6 +13,8 @@ To enable this on the website, modify the `[[WdcReport]]` section of the weewx.c
         [[[[mqtt]]]]
             mqtt_websockets_enabled = 1
             mqtt_websockets_host = example.host.lan
+            mqtt_websockets_user = username
+            mqtt_websockets_password = password
             mqtt_websockets_port = 9001
             mqtt_websockets_ssl = 0
             mqtt_websockets_topic = weather/loop
@@ -24,6 +26,8 @@ To enable this on the website, modify the `[[WdcReport]]` section of the weewx.c
 [[mqtt]]
     mqtt_websockets_enabled = 1
     mqtt_websockets_host = example.host.lan
+    mqtt_websockets_user = username
+    mqtt_websockets_password = password
     mqtt_websockets_port = 9001
     mqtt_websockets_ssl = 0
     mqtt_websockets_topic = weather/loop
