@@ -422,7 +422,7 @@ Where `markerValue` sets the value (in the configured unit of the observation) a
 
 If you want to show a marker on a multi-unit chart, you need to specify the marker under the given observation:
 
-``````ini
+```ini
 [[[[tempBarometer]]]]
     label = 'Temperature / Barometer'
     [[[[[obs]]]]]
