@@ -225,6 +225,7 @@ A combined diagram with all `loadX` observations could look like this:
     curve = linear
     rounding = 2
     bottom_date_time_format = "%m/%d"
+    tooltip_date_time_format = "%x %X"
     [[[[[obs]]]]]
         [[[[[[load1]]]]]]
             observation = "load1"
@@ -249,6 +250,7 @@ CPU diagram:
     curve = linear
     rounding = 0
     bottom_date_time_format = "%m/%d"
+    tooltip_date_time_format = "%x %X"
     [[[[[obs]]]]]
         [[[[[[cpu_user]]]]]]
             observation = "cpu_user"
@@ -269,6 +271,7 @@ Memory diagram:
     curve = linear
     rounding = 2
     bottom_date_time_format = "%m/%d"
+    tooltip_date_time_format = "%x %X"
     [[[[[obs]]]]]
         [[[[[[mem_used]]]]]]
             observation = "mem_used"
@@ -294,6 +297,7 @@ Processes:
     curve = linear
     rounding = 0
     bottom_date_time_format = "%m/%d"
+    tooltip_date_time_format = "%x %X"
     [[[[[obs]]]]]
         [[[[[[proc_active]]]]]]
             observation = "proc_active"
@@ -315,6 +319,7 @@ Network:
     curve = linear
     rounding = 0
     bottom_date_time_format = "%m/%d"
+    tooltip_date_time_format = "%x %X"
     [[[[[obs]]]]]
         [[[[[[net_eth0_rbytes]]]]]]
             observation = "net_eth0_rbytes"
