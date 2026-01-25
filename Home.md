@@ -54,3 +54,9 @@ For more info about this, see here https://github.com/Daveiano/weewx-wdc/issues/
   [[[altimeter]]]
      yScaleOffset = 0.1
   ```
+
+---
+
+**Q: Why don’t the WDC statistics page (and day/month archive pages) update right after I change settings/templates?**
+
+**A:** WeeWX may skip regenerating existing output unless it’s considered “stale” (older than `stale_age`) or missing; with `stale_age = 43200`, statistics.html may only rebuild about twice a day. Historical day/month archive files also often won’t be touched again once the period is in the past (no underlying data changes), so template/setting changes won’t show up until you delete the affected HTML files and run a report. To force an update: delete the relevant output file(s) and run `weectl report run`.
